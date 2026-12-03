@@ -605,7 +605,7 @@ namespace NMib::NIntrusive
 	|	Index:				!name																		|
 	\*_________________________________________________________________________________________________*/
 	template <EAVLLinkType t_LinkType = EAVLLinkType_AlignedRight, typename t_CLinkData = typename NPrivate::TCLinkTypeToLink<t_LinkType>::CType>
-	struct TCAVLLink : public TCAVLLinkAggregate<t_LinkType, t_CLinkData>
+	struct DMibIntrusiveLink TCAVLLink : public TCAVLLinkAggregate<t_LinkType, t_CLinkData>
 	{
 		TCAVLLink();
 		~TCAVLLink();

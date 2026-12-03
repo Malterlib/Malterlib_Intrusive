@@ -168,7 +168,7 @@ namespace NMib::NIntrusive
 	};
 
 	template <typename t_CLink>
-	struct TCDLink final
+	struct DMibIntrusiveLink TCDLink final
 	{
 		inline_small TCDLink();
 		TCDLink(TCDLink &&_Other);
@@ -530,7 +530,7 @@ namespace NMib::NIntrusive
 	};
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
-	struct TCDLinkList final : public TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>
+	struct DMibIntrusiveCollection TCDLinkList final : public TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>
 	{
 		using CSuper = TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>;
 
