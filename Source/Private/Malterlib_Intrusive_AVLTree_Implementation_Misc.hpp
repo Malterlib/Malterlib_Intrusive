@@ -34,7 +34,8 @@ namespace NMib::NIntrusive
 		smint Offset = DMibRelaxConstexpr((uint8 const *)&(pNode->*t_pLinkMember).m_Link - (uint8 const *)pNode);
 		return ((CNode *)(((uint8 *)_pLink) - Offset));
 #else
-		static constexpr CNode const *c_pNode = DMibRelaxConstexpr((CNode const *)(void *)(TCLimitsInt<smint>::mc_Max / 2 + 1));
+		// Not static: clang 23 initializes a static pointer read from a PCH at runtime, which crashes when the linker keeps the read-only copy of another translation unit (MAL-281)
+		constexpr CNode const *c_pNode = DMibRelaxConstexpr((CNode const *)(void *)(TCLimitsInt<smint>::mc_Max / 2 + 1));
 		static constexpr smint c_Offset = DMibRelaxConstexpr((uint8 const *)&(c_pNode->*t_pLinkMember).m_Link - (uint8 const *)c_pNode);
 		return ((CNode *)(((uint8 *)_pLink) - c_Offset));
 #endif
@@ -49,7 +50,8 @@ namespace NMib::NIntrusive
 		smint Offset = DMibRelaxConstexpr((uint8 const *)&(pNode->*t_pLinkMember).m_Link - (uint8 const *)pNode);
 		return ((CNode *)(((uint8 *)_pLink) - Offset));
 #else
-		static constexpr CNode const *c_pNode = DMibRelaxConstexpr((CNode const *)(void *)(TCLimitsInt<smint>::mc_Max / 2 + 1));
+		// Not static: clang 23 initializes a static pointer read from a PCH at runtime, which crashes when the linker keeps the read-only copy of another translation unit (MAL-281)
+		constexpr CNode const *c_pNode = DMibRelaxConstexpr((CNode const *)(void *)(TCLimitsInt<smint>::mc_Max / 2 + 1));
 		static constexpr smint c_Offset = DMibRelaxConstexpr((uint8 const *)&(c_pNode->*t_pLinkMember).m_Link - (uint8 const *)c_pNode);
 		return ((CNode *)(((uint8 *)_pLink) - c_Offset));
 #endif
