@@ -100,7 +100,7 @@ namespace NMib::NIntrusive
 			CIterator(TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
 			CIterator f_GetIterator() const;
 			CIterator &operator = (TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
-			inline_small t_CData *f_GetCurrent();
+			DMibReturnsReachable() inline_small t_CData *f_GetCurrent();
 			inline_small operator t_CData * ();
 			DMibReturnsReachable() inline_small t_CData *operator -> ();
 			inline_small void operator ++ ();
@@ -117,7 +117,7 @@ namespace NMib::NIntrusive
 			CIteratorConst(TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
 			CIteratorConst f_GetIterator() const;
 			CIteratorConst &operator = (TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
-			inline_small t_CData const *f_GetCurrent();
+			DMibReturnsReachable() inline_small t_CData const *f_GetCurrent();
 			inline_small operator t_CData const * ();
 			DMibReturnsReachable() inline_small t_CData const *operator -> ();
 			inline_small void operator ++ ();
@@ -156,26 +156,26 @@ namespace NMib::NIntrusive
 		// Inserts
 		//===================================
 
-		inline_small void f_Insert(t_CData *_pToInsert);
-		inline_small void f_Insert(t_CData &_ToInsert);
+		inline_small void f_Insert(DMibUnlinksEntry t_CData *_pToInsert);
+		inline_small void f_Insert(DMibUnlinksEntry t_CData &_ToInsert);
 		template <class tf_CSortClass>
-		void f_InsertSorted(t_CData &_ToInsert);
+		void f_InsertSorted(DMibUnlinksEntry t_CData &_ToInsert);
 		template <typename tf_FCompare>
-		void f_InsertSorted(t_CData *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
+		void f_InsertSorted(DMibUnlinksEntry t_CData *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		// InsertTail
-		inline_small void f_InsertLast(t_CData *_pToInsert);
-		inline_small void f_InsertLast(t_CData &_ToInsert);
+		inline_small void f_InsertLast(DMibUnlinksEntry t_CData *_pToInsert);
+		inline_small void f_InsertLast(DMibUnlinksEntry t_CData &_ToInsert);
 
 		// InsertHead
-		inline_small void f_InsertFirst(t_CData *_pToInsert);
-		inline_small void f_InsertFirst(t_CData &_ToInsert);
+		inline_small void f_InsertFirst(DMibUnlinksEntry t_CData *_pToInsert);
+		inline_small void f_InsertFirst(DMibUnlinksEntry t_CData &_ToInsert);
 
 		// f_InsertAfter
-		inline_small void f_InsertAfter(t_CData *_pToInsert, t_CData *_pToInsertAfter);
-		inline_small void f_InsertAfter(t_CData &_ToInsert, t_CData *_pToInsertAfter);
-		inline_small void f_InsertAfter(t_CData *_pToInsert, t_CData &_ToInsertAfter);
-		inline_small void f_InsertAfter(t_CData &_ToInsert, t_CData &_ToInsertAfter);
+		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, t_CData *_pToInsertAfter);
+		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData &_ToInsert, t_CData *_pToInsertAfter);
+		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, t_CData &_ToInsertAfter);
+		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData &_ToInsert, t_CData &_ToInsertAfter);
 
 		//===================================
 		// Unsafe Inserts
@@ -222,9 +222,9 @@ namespace NMib::NIntrusive
 
 	private:
 		static inline_small CSLinkAggr *fsp_LinkFromMember(t_CData *_pMember);
-		static inline_small t_CData *fsp_MemberFromLink(CSLinkAggr *_pLink);
+		DMibUnverified static inline_small t_CData *fsp_MemberFromLink(DMibReturnsPart() CSLinkAggr *_pLink);
 		static inline_small CSLinkAggr const *fsp_LinkFromMember(t_CData const *_pMember);
-		static inline_small t_CData const *fsp_MemberFromLink(CSLinkAggr const *_pLink);
+		DMibUnverified static inline_small t_CData const *fsp_MemberFromLink(DMibReturnsPart() CSLinkAggr const *_pLink);
 		template <bool tf_bDoDelete>
 		TCEnableIf<tf_bDoDelete> fp_AutoDelete();
 		template <bool tf_bDoDelete>

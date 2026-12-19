@@ -19,12 +19,12 @@ namespace NMib::NIntrusive::NPrivate
 
 		static inline_small bool fs_GetPtrIsFast();
 		inline_small void f_Construct();
-		inline_small CAVLLinkData **f_GetRight();
-		inline_small CAVLLinkData **f_GetLeft();
-		inline_small CAVLLinkData **f_GetNext(aint _iIndex);
-		inline_small CAVLLinkData *f_GetRightP() const;
-		inline_small CAVLLinkData *f_GetLeftP() const;
-		inline_small CAVLLinkData *f_GetNextP(aint _iIndex) const;
+		DMibReturnsPart() inline_small CAVLLinkData **f_GetRight();
+		DMibReturnsPart() inline_small CAVLLinkData **f_GetLeft();
+		DMibReturnsPart() inline_small CAVLLinkData **f_GetNext(aint _iIndex);
+		DMibReturnsReachable() inline_small CAVLLinkData *f_GetRightP() const;
+		DMibReturnsReachable() inline_small CAVLLinkData *f_GetLeftP() const;
+		DMibReturnsReachable() inline_small CAVLLinkData *f_GetNextP(aint _iIndex) const;
 		inline_small aint f_GetSkew() const;
 		inline_small bool f_IsBalanced() const;
 		inline_small void f_SetRight(CAVLLinkData *_pRight);
@@ -72,12 +72,12 @@ namespace NMib::NIntrusive::NPrivate
 
 		static inline_small bool fs_GetPtrIsFast();
 		inline_small void f_Construct();
-		inline_small CAVLLinkAlignedData **f_GetRight();
-		inline_small CAVLLinkAlignedData **f_GetLeft();
-		inline_small CAVLLinkAlignedData **f_GetNext(aint _iIndex);
-		inline_small CAVLLinkAlignedData *f_GetRightP() const;
-		inline_small CAVLLinkAlignedData *f_GetLeftP() const;
-		inline_small CAVLLinkAlignedData *f_GetNextP(aint _iIndex) const;
+		DMibReturnsPart() inline_small CAVLLinkAlignedData **f_GetRight();
+		DMibReturnsPart() inline_small CAVLLinkAlignedData **f_GetLeft();
+		DMibReturnsPart() inline_small CAVLLinkAlignedData **f_GetNext(aint _iIndex);
+		DMibReturnsReachable() inline_small CAVLLinkAlignedData *f_GetRightP() const;
+		DMibReturnsReachable() inline_small CAVLLinkAlignedData *f_GetLeftP() const;
+		DMibReturnsReachable() inline_small CAVLLinkAlignedData *f_GetNextP(aint _iIndex) const;
 		inline_small umint f_GetSkew() const;
 		inline_small bool f_IsBalanced() const;
 		DMibUnverified static constexpr inline_small CAVLLinkAlignedData *fs_GetPtr(DMibReturnsPart() CAVLLinkAlignedData const *_pSrc);
@@ -108,15 +108,15 @@ namespace NMib::NIntrusive::NPrivate
 
 		static inline_small bool fs_GetPtrIsFast();
 		inline_small void f_Construct();
-		inline_small CAVLLinkAlignedRightData **f_GetRight();
-		inline_small CAVLLinkAlignedRightData **f_GetLeft();
-		inline_small CAVLLinkAlignedRightData **f_GetNext(aint _iIndex);
-		inline_small CAVLLinkAlignedRightData *f_GetRightP() const;
-		inline_small CAVLLinkAlignedRightData *f_GetLeftP() const;
-		inline_small CAVLLinkAlignedRightData *f_GetNextP(aint _iIndex) const;
+		DMibReturnsPart() inline_small CAVLLinkAlignedRightData **f_GetRight();
+		DMibReturnsPart() inline_small CAVLLinkAlignedRightData **f_GetLeft();
+		DMibReturnsPart() inline_small CAVLLinkAlignedRightData **f_GetNext(aint _iIndex);
+		DMibReturnsReachable() inline_small CAVLLinkAlignedRightData *f_GetRightP() const;
+		DMibReturnsReachable() inline_small CAVLLinkAlignedRightData *f_GetLeftP() const;
+		DMibReturnsReachable() inline_small CAVLLinkAlignedRightData *f_GetNextP(aint _iIndex) const;
 		inline_small umint f_GetSkew() const;
 		inline_small bool f_IsBalanced() const;
-		static constexpr inline_small CAVLLinkAlignedRightData *fs_GetPtr(CAVLLinkAlignedRightData *_pSrc);
+		DMibUnverified static constexpr inline_small CAVLLinkAlignedRightData *fs_GetPtr(DMibReturnsPart() CAVLLinkAlignedRightData *_pSrc);
 		inline_small void f_SetRight(CAVLLinkAlignedRightData *_pRight);
 		inline_small void f_SetLeft(CAVLLinkAlignedRightData *_pLeft);
 		inline_small void f_SetNext(int _iIndex, CAVLLinkAlignedRightData *_pPtr);

@@ -698,24 +698,29 @@ namespace NMib::NIntrusive
 		return m_pNextPtr;
 	}
 
+	inline CDLinkAggregate *CDLinkAggregate::fs_UntagPrev(CDLinkAggregate const *_pPrevPtr)
+	{
+		return (CDLinkAggregate *)((umint)_pPrevPtr & (~1));
+	}
+
 	inline CDLinkAggregate const *CDLinkAggregate::f_GetPrev() const
 	{
-		return (CDLinkAggregate *)((umint)(CDLinkAggregate *)m_pPrevPtr & (~1));
+		return fs_UntagPrev(m_pPrevPtr);
 	}
 
 	inline CDLinkAggregate const *CDLinkAggregate::f_GetPrevList() const
 	{
-		return (CDLinkAggregate *)((umint)(CDLinkAggregate *)m_pPrevPtr & (~1));
+		return fs_UntagPrev(m_pPrevPtr);
 	}
 
 	inline CDLinkAggregate const *CDLinkAggregate::f_GetPrevNotList() const
 	{
-		return (CDLinkAggregate *)((umint)(CDLinkAggregate *)m_pPrevPtr & (~1));
+		return fs_UntagPrev(m_pPrevPtr);
 	}
 
 	inline CDLinkAggregate const *CDLinkAggregate::f_GetPrevNoList() const
 	{
-		return (CDLinkAggregate *)((umint)(CDLinkAggregate *)m_pPrevPtr & (~1));
+		return fs_UntagPrev(m_pPrevPtr);
 	}
 
 	inline CDLinkAggregate *CDLinkAggregate::f_GetNextList()
@@ -730,22 +735,22 @@ namespace NMib::NIntrusive
 
 	inline CDLinkAggregate *CDLinkAggregate::f_GetPrev()
 	{
-		return (CDLinkAggregate *)((umint)(CDLinkAggregate *)m_pPrevPtr & (~1));
+		return fs_UntagPrev(m_pPrevPtr);
 	}
 
 	inline CDLinkAggregate *CDLinkAggregate::f_GetPrevNotList()
 	{
-		return (CDLinkAggregate *)((umint)(CDLinkAggregate *)m_pPrevPtr & (~1));
+		return fs_UntagPrev(m_pPrevPtr);
 	}
 
 	inline CDLinkAggregate *CDLinkAggregate::f_GetPrevNoList()
 	{
-		return (CDLinkAggregate *)((umint)(CDLinkAggregate *)m_pPrevPtr & (~1));
+		return fs_UntagPrev(m_pPrevPtr);
 	}
 
 	inline CDLinkAggregate *CDLinkAggregate::f_GetPrevList()
 	{
-		return (CDLinkAggregate *)((umint)(CDLinkAggregate *)m_pPrevPtr & (~1));
+		return fs_UntagPrev(m_pPrevPtr);
 	}
 
 	inline void CDLinkAggregate::f_TransferList(CDLinkAggregate *_pFirst, CDLinkAggregate *_pLast)

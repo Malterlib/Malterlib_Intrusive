@@ -270,11 +270,11 @@ namespace NMib::NIntrusive
 		\***************************************************************************************************/
 
 		template <typename tf_FCompare>
-		inline_small bool f_Insert(CNode *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
+		inline_small bool f_Insert(DMibUnlinksEntry CNode *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		inline_small bool f_Insert(CNode &_ToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
-		inline_small bool f_Insert(CNode &_ToInsert);
-		inline_small bool f_Insert(CNode *_pToInsert);
+		inline_small bool f_Insert(DMibUnlinksEntry CNode &_ToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
+		inline_small bool f_Insert(DMibUnlinksEntry CNode &_ToInsert);
+		inline_small bool f_Insert(DMibUnlinksEntry CNode *_pToInsert);
 
 		template <typename tf_CKey, typename tf_FOnInsert, typename tf_FCompare>
 		DMibReturnsReachable() inline_small CNode *f_FindEqualOrInsert
@@ -497,12 +497,18 @@ namespace NMib::NIntrusive
 		template <typename tf_FCompare>
 		static bool fsp_Insert(CLinkPointer &_pObject, CLink *_pObjectToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_CKey, typename tf_FOnInsert, typename tf_FCompare>
-		auto fp_FindEqualOrInsert(CLinkPointer &_pObject, tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
+		auto fp_FindEqualOrInsert
+			(
+				DMibReturnsReachable() CLinkPointer &_pObject
+				, tf_CKey const &_Key
+				, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert
+				, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+			)
 			-> CNode *
 		;
 
 		template <typename tf_CKey, typename tf_FCompare>
-		static CNode *fsp_FindEqualAndRemove(CLinkPointer &_pObject, tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
+		static CNode *fsp_FindEqualAndRemove(DMibReturnsReachable() CLinkPointer &_pObject, tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		/***************************************************************************************************\
 		|¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯|

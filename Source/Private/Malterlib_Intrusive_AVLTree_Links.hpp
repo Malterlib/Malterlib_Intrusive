@@ -153,17 +153,17 @@ namespace NMib::NIntrusive::NPrivate
 
 	inline CAVLLinkAlignedData *CAVLLinkAlignedData::f_GetRightP() const
 	{
-		return (CAVLLinkAlignedData *)((umint)m_Next[1] & (~umint(0x1)));
+		return fs_GetPtr(m_Next[1]);
 	}
 
 	inline CAVLLinkAlignedData *CAVLLinkAlignedData::f_GetLeftP() const
 	{
-		return (CAVLLinkAlignedData *)((umint)m_Next[0] & (~umint(0x1)));
+		return fs_GetPtr(m_Next[0]);
 	}
 
 	inline CAVLLinkAlignedData *CAVLLinkAlignedData::f_GetNextP(aint _iIndex) const
 	{
-		return (CAVLLinkAlignedData *)((umint)m_Next[_iIndex] & (~umint(0x1)));
+		return fs_GetPtr(m_Next[_iIndex]);
 	}
 
 	inline umint CAVLLinkAlignedData::f_GetSkew() const
@@ -285,7 +285,7 @@ namespace NMib::NIntrusive::NPrivate
 
 	inline CAVLLinkAlignedRightData *CAVLLinkAlignedRightData::f_GetRightP() const
 	{
-		return (CAVLLinkAlignedRightData *)((umint)m_Next[1] & (~umint(0x3)));
+		return fs_GetPtr(m_Next[1]);
 	}
 
 	inline CAVLLinkAlignedRightData *CAVLLinkAlignedRightData::f_GetLeftP() const
@@ -295,7 +295,7 @@ namespace NMib::NIntrusive::NPrivate
 
 	inline CAVLLinkAlignedRightData *CAVLLinkAlignedRightData::f_GetNextP(aint _iIndex) const
 	{
-		return (CAVLLinkAlignedRightData *)((umint)m_Next[_iIndex] & (~umint(0x3)));
+		return fs_GetPtr(m_Next[_iIndex]);
 	}
 
 	inline umint CAVLLinkAlignedRightData::f_GetSkew() const
