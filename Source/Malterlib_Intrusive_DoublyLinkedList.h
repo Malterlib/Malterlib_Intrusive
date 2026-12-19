@@ -22,19 +22,19 @@ namespace NMib::NIntrusive
 		inline_small void f_SetNextInitListLink(CDLinkAggregateListNoPrevPtrList *_pNext);
 		inline_small void f_ConstructList();
 		inline_small bool f_IsListLink() const;
-		inline_small CDLinkAggregateListNoPrevPtrList *f_GetNextList();
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtrList *f_GetNextList();
 		inline_small void f_SetPrevInitListLink(CDLinkAggregateListNoPrevPtrList *_pPrev);
-		inline_small CDLinkAggregateListNoPrevPtrList const *f_GetNextList() const;
-		inline_small CDLinkAggregateListNoPrevPtrList *f_GetNextNotList();
-		inline_small CDLinkAggregateListNoPrevPtrList const *f_GetNextNotList() const;
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtrList const *f_GetNextList() const;
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtrList *f_GetNextNotList();
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtrList const *f_GetNextNotList() const;
 
 		bool f_IsValid() const;
 
 		inline_small CDLinkAggregateListNoPrevPtr *f_Upcast();
 		inline_small CDLinkAggregateListNoPrevPtr const *f_Upcast() const;
 
-		inline_small CDLinkAggregateListNoPrevPtrList *f_GetPrevList();
-		inline_small CDLinkAggregateListNoPrevPtrList const *f_GetPrevList() const;
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtrList *f_GetPrevList();
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtrList const *f_GetPrevList() const;
 		inline_small void f_TransferList(CDLinkAggregateListNoPrevPtrList *_pFirst, CDLinkAggregateListNoPrevPtrList *_pLast);
 
 		umint m_NextPtr;
@@ -62,12 +62,12 @@ namespace NMib::NIntrusive
 		inline_small void f_SetNextInit(CDLinkAggregateListNoPrevPtrList *_pNext);
 		inline_small void f_SetPrevNotList(CDLinkAggregateListNoPrevPtrList *_pPrev);
 		inline_small void f_SetPrevInit(CDLinkAggregateListNoPrevPtrList *_pPrev);
-		inline_small CDLinkAggregateListNoPrevPtr *f_GetPrevPtr();
-		inline_small CDLinkAggregateListNoPrevPtr const *f_GetPrevPtr() const;
-		inline_small CDLinkAggregateListNoPrevPtrList *f_GetPrevNotList();
-		inline_small CDLinkAggregateListNoPrevPtr *f_GetPrevNoList();
-		inline_small CDLinkAggregateListNoPrevPtrList const *f_GetPrevNotList() const;
-		inline_small CDLinkAggregateListNoPrevPtr const *f_GetPrevNoList() const;
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtr *f_GetPrevPtr();
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtr const *f_GetPrevPtr() const;
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtrList *f_GetPrevNotList();
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtr *f_GetPrevNoList();
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtrList const *f_GetPrevNotList() const;
+		DMibReturnsReachable() inline_small CDLinkAggregateListNoPrevPtr const *f_GetPrevNoList() const;
 		inline_small void f_Link(CDLinkAggregateListNoPrevPtrList *_pLinkAfter);
 		inline_small void f_LinkFirst(CDLinkAggregateListNoPrevPtrList *_pLinkAfter);
 		inline_small void f_LinkLast(CDLinkAggregateListNoPrevPtrList *_pLinkAfter);
@@ -122,18 +122,18 @@ namespace NMib::NIntrusive
 		inline_small void f_SetPrevInit(CDLinkAggregate *_pPrev);
 		inline_small void f_SetPrevInitListLink(CDLinkAggregate *_pPrev);
 		inline_small bool f_IsListLink() const;
-		inline_small CDLinkAggregate const *f_GetNextList() const;
-		inline_small CDLinkAggregate const *f_GetNextNotList() const;
-		inline_small CDLinkAggregate const *f_GetPrev() const;
-		inline_small CDLinkAggregate const *f_GetPrevList() const;
-		inline_small CDLinkAggregate const *f_GetPrevNotList() const;
-		inline_small CDLinkAggregate const *f_GetPrevNoList() const;
-		inline_small CDLinkAggregate *f_GetNextList();
-		inline_small CDLinkAggregate *f_GetNextNotList();
-		inline_small CDLinkAggregate *f_GetPrev();
-		inline_small CDLinkAggregate *f_GetPrevNotList();
-		inline_small CDLinkAggregate *f_GetPrevNoList();
-		inline_small CDLinkAggregate *f_GetPrevList();
+		DMibReturnsReachable() inline_small CDLinkAggregate const *f_GetNextList() const;
+		DMibReturnsReachable() inline_small CDLinkAggregate const *f_GetNextNotList() const;
+		DMibReturnsReachable() inline_small CDLinkAggregate const *f_GetPrev() const;
+		DMibReturnsReachable() inline_small CDLinkAggregate const *f_GetPrevList() const;
+		DMibReturnsReachable() inline_small CDLinkAggregate const *f_GetPrevNotList() const;
+		DMibReturnsReachable() inline_small CDLinkAggregate const *f_GetPrevNoList() const;
+		DMibReturnsReachable() inline_small CDLinkAggregate *f_GetNextList();
+		DMibReturnsReachable() inline_small CDLinkAggregate *f_GetNextNotList();
+		DMibReturnsReachable() inline_small CDLinkAggregate *f_GetPrev();
+		DMibReturnsReachable() inline_small CDLinkAggregate *f_GetPrevNotList();
+		DMibReturnsReachable() inline_small CDLinkAggregate *f_GetPrevNoList();
+		DMibReturnsReachable() inline_small CDLinkAggregate *f_GetPrevList();
 		inline_small void f_TransferList(CDLinkAggregate *_pFirst, CDLinkAggregate *_pLast);
 
 		// Public functions
@@ -152,8 +152,8 @@ namespace NMib::NIntrusive
 		inline_small void f_Destruct();
 		inline_small bool f_IsInList() const;
 
-		DMibOwnedPart CDLinkAggregate *m_pNextPtr;
-		DMibOwnedPart CDLinkAggregate *m_pPrevPtr;
+		CDLinkAggregate *m_pNextPtr;
+		CDLinkAggregate *m_pPrevPtr;
 
 	private:
 		using CThis = CDLinkAggregate;
@@ -174,8 +174,8 @@ namespace NMib::NIntrusive
 		TCDLink(TCDLink &&_Other);
 		inline_small ~TCDLink();
 		TCDLink &operator = (TCDLink &&_Other);
-		inline_small t_CLink const *f_GetNext() const;
-		inline_small t_CLink const *f_GetPrev() const;
+		DMibReturnsReachable() inline_small t_CLink const *f_GetNext() const;
+		DMibReturnsReachable() inline_small t_CLink const *f_GetPrev() const;
 
 		/*
 		inline_small void fp_Link(t_CLink *_pLinkAfter)
@@ -308,11 +308,11 @@ namespace NMib::NIntrusive
 			inline_small t_CData *f_GetCurrent() const;
 			inline_small operator t_CData * () const;
 			inline_small t_CData *operator -> () const;
-			inline_small t_CData *operator [] (aint _nPlaces) const;
+			DMibReturnsReachable() inline_small t_CData *operator [] (aint _nPlaces) const;
 			umint f_GetLen() const;
 
 #ifdef DMibPUniqueType_int
-			inline_small t_CData *operator [] (int _nPlaces) const;
+			DMibReturnsReachable() inline_small t_CData *operator [] (int _nPlaces) const;
 #endif
 
 			inline_small void operator += (aint _nPlaces);
@@ -343,12 +343,12 @@ namespace NMib::NIntrusive
 			void f_Reverse(TCDLinkListAggregate const &_List);
 			inline_small t_CData const *f_GetCurrent() const;
 			inline_small operator t_CData const * () const;
-			inline_small t_CData const *operator -> () const;
+			DMibReturnsReachable() inline_small t_CData const *operator -> () const;
 			umint f_GetLen() const;
-			inline_small t_CData const *operator [] (aint _nPlaces) const;
+			DMibReturnsReachable() inline_small t_CData const *operator [] (aint _nPlaces) const;
 
 #ifdef DMibPUniqueType_int
-			inline_small t_CData const *operator [] (int _nPlaces) const;
+			DMibReturnsReachable() inline_small t_CData const *operator [] (int _nPlaces) const;
 #endif
 			inline_small void operator += (aint _nPlaces);
 			inline_small void operator ++ ();
@@ -368,10 +368,10 @@ namespace NMib::NIntrusive
 		inline_medium void f_UnsafeTransfer(TCDLinkListAggregate *_pFrom);
 		inline_small void f_Transfer(TCDLinkListAggregate &_From);
 		inline_small void f_UnsafeTransfer(TCDLinkListAggregate &_From);
-		inline_small t_CData *f_GetFirst();
-		inline_small t_CData *f_GetLast();
-		inline_small t_CData const *f_GetFirst() const;
-		inline_small t_CData const *f_GetLast() const;
+		DMibReturnsReachable() inline_small t_CData *f_GetFirst();
+		DMibReturnsReachable() inline_small t_CData *f_GetLast();
+		DMibReturnsReachable() inline_small t_CData const *f_GetFirst() const;
+		DMibReturnsReachable() inline_small t_CData const *f_GetLast() const;
 		static inline_small t_CData *fs_GetNextUnsafe(t_CData *_pCurrent);
 		static inline_small t_CData *fs_GetNext(t_CData *_pCurrent);
 		static inline_small t_CData *fs_GetPrevUnsafe(t_CData *_pCurrent);
@@ -398,9 +398,9 @@ namespace NMib::NIntrusive
 		template <typename tf_CData2>
 		bool f_Contains(tf_CData2 const &_CheckFor) const;
 		template <typename tf_CData2>
-		t_CData const *f_Find(tf_CData2 const &_CheckFor) const;
+		DMibReturnsReachable() t_CData const *f_Find(tf_CData2 const &_CheckFor) const;
 		template <typename tf_CData2>
-		t_CData *f_Find(tf_CData2 const &_CheckFor);
+		DMibReturnsReachable() t_CData *f_Find(tf_CData2 const &_CheckFor);
 		template <typename tf_FCompare, typename tf_CData2>
 		t_CData const *f_Find(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor) const;
 		template <typename tf_FCompare, typename tf_CData2>

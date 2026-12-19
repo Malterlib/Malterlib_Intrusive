@@ -25,7 +25,7 @@ namespace NMib::NIntrusive
 		inline_small void f_Unlink(CSLinkAggr *_pPrev);
 		inline_small void f_UnsafeLink(CSLinkAggr *_pLinkAfter);
 		inline_small void f_UnsafeUnlink(CSLinkAggr *_pPrev);
-		inline_small CSLinkAggr *f_GetNext() const;
+		DMibReturnsReachable() inline_small CSLinkAggr *f_GetNext() const;
 		inline_small void f_SetNext(CSLinkAggr *_pNext);
 		inline_small bool f_IsInList() const;
 
@@ -50,10 +50,10 @@ namespace NMib::NIntrusive
 		constexpr CSLinkListData_Last(EAggregateInitialization _Init);
 		inline_always CSLinkListData_Last();
 
-		inline_small CSLinkAggr &f_GetFirst();
-		inline_small CSLinkAggr const &f_GetFirst() const;
-		inline_small CSLinkAggr *f_GetLast();
-		inline_small CSLinkAggr const *f_GetLast() const;
+		DMibReturnsReachable() inline_small CSLinkAggr &f_GetFirst();
+		DMibReturnsReachable() inline_small CSLinkAggr const &f_GetFirst() const;
+		DMibReturnsReachable() inline_small CSLinkAggr *f_GetLast();
+		DMibReturnsReachable() inline_small CSLinkAggr const *f_GetLast() const;
 		inline_small void f_SetLast(CSLinkAggr *_pLast);
 		static inline_small bool fs_HasLast();
 
@@ -66,10 +66,10 @@ namespace NMib::NIntrusive
 		constexpr CSLinkListData(EAggregateInitialization _Init);
 		inline_always CSLinkListData();
 
-		inline_small CSLinkAggr &f_GetFirst();
-		inline_small CSLinkAggr *f_GetLast();
-		inline_small CSLinkAggr const &f_GetFirst() const;
-		inline_small CSLinkAggr const *f_GetLast() const;
+		DMibReturnsReachable() inline_small CSLinkAggr &f_GetFirst();
+		DMibReturnsReachable() inline_small CSLinkAggr *f_GetLast();
+		DMibReturnsReachable() inline_small CSLinkAggr const &f_GetFirst() const;
+		DMibReturnsReachable() inline_small CSLinkAggr const *f_GetLast() const;
 		inline_small void f_SetLast(CSLinkAggr *_pLast);
 		static inline_small bool fs_HasLast();
 
@@ -102,7 +102,7 @@ namespace NMib::NIntrusive
 			CIterator &operator = (TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
 			inline_small t_CData *f_GetCurrent();
 			inline_small operator t_CData * ();
-			inline_small t_CData *operator -> ();
+			DMibReturnsReachable() inline_small t_CData *operator -> ();
 			inline_small void operator ++ ();
 
 			CSLinkAggr *m_pCurrent;
@@ -119,7 +119,7 @@ namespace NMib::NIntrusive
 			CIteratorConst &operator = (TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
 			inline_small t_CData const *f_GetCurrent();
 			inline_small operator t_CData const * ();
-			inline_small t_CData const *operator -> ();
+			DMibReturnsReachable() inline_small t_CData const *operator -> ();
 			inline_small void operator ++ ();
 
 			CSLinkAggr const *m_pCurrent;
@@ -146,10 +146,10 @@ namespace NMib::NIntrusive
 		inline_medium t_CData *f_UnsafePop();
 		inline_small void f_Push(t_CData *_pData);
 		void f_Delete(t_CData *_pToDelete);
-		inline_small t_CData *f_GetFirst();
-		inline_small t_CData *f_GetLast();
-		inline_small t_CData const *f_GetFirst() const;
-		inline_small t_CData const *f_GetLast() const;
+		DMibReturnsReachable() inline_small t_CData *f_GetFirst();
+		DMibReturnsReachable() inline_small t_CData *f_GetLast();
+		DMibReturnsReachable() inline_small t_CData const *f_GetFirst() const;
+		DMibReturnsReachable() inline_small t_CData const *f_GetLast() const;
 		inline_small bool f_IsEmpty() const;
 
 		//===================================

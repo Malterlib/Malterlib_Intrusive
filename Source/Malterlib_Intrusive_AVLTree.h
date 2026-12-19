@@ -235,7 +235,7 @@ namespace NMib::NIntrusive
 		static inline_small CNode *fs_MemberFromLink(DMibReturnsPart() CLink *_pLink);
 		constexpr inline_small bool f_IsEmpty() const;
 		inline_small bool f_HasOneElement() const;
-		inline_small CNode *f_GetRoot() const;
+		DMibReturnsReachable() inline_small CNode *f_GetRoot() const;
 		static inline_small CNode *fs_GetRight(CNode *_pObject);
 		static inline_small CNode *fs_GetLeft(CNode *_pObject);
 		inline_medium umint f_GetLen() const;
@@ -277,14 +277,20 @@ namespace NMib::NIntrusive
 		inline_small bool f_Insert(CNode *_pToInsert);
 
 		template <typename tf_CKey, typename tf_FOnInsert, typename tf_FCompare>
-		inline_small CNode *f_FindEqualOrInsert(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
+		DMibReturnsReachable() inline_small CNode *f_FindEqualOrInsert
+			(
+				tf_CKey const &_Key
+				, DMibRunsGivenFunctionInPlace tf_FOnInsert && _fOnInsert
+				, DMibRunsGivenFunctionInPlace tf_FCompare && _fCompare
+			)
+		;
 		template <typename tf_CKey, typename tf_FOnInsert>
 		inline_small CNode *f_FindEqualOrInsert(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert);
 
 		template <typename tf_CToMap, typename tf_FCompare>
 		inline_small CNode *f_FindEqualOrNew(tf_CToMap &_ToMap, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_CToMap>
-		inline_small CNode *f_FindEqualOrNew(tf_CToMap &_ToMap);
+		DMibReturnsReachable() inline_small CNode *f_FindEqualOrNew(tf_CToMap &_ToMap);
 
 		template <typename tf_FCompare>
 		inline_small void f_Remove(CNode *_pToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
@@ -296,7 +302,7 @@ namespace NMib::NIntrusive
 		template <typename tf_CKey, typename tf_FCompare>
 		inline_small CNode *f_FindEqualAndRemove(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_CKey>
-		inline_small CNode *f_FindEqualAndRemove(tf_CKey const &_Key);
+		DMibReturnsReachable() inline_small CNode *f_FindEqualAndRemove(tf_CKey const &_Key);
 
 		/***************************************************************************************************\
 		|¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯|
@@ -324,26 +330,26 @@ namespace NMib::NIntrusive
 		|___________________________________________________________________________________________________|
 		\***************************************************************************************************/
 
-		CNode *f_FindSmallest() const;
-		CNode *f_FindLargest() const;
+		DMibReturnsReachable() CNode *f_FindSmallest() const;
+		DMibReturnsReachable() CNode *f_FindLargest() const;
 
 		template <typename tf_CKey, typename tf_FCompare>
 		inline_medium CNode *f_FindEqual(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const;
 		template <typename tf_CKey>
-		inline_small CNode *f_FindEqual(tf_CKey const &_Key) const;
+		DMibReturnsReachable() inline_small CNode *f_FindEqual(tf_CKey const &_Key) const;
 
 		template <typename tf_CKey>
-		inline_small CNode *f_FindSmallestGreaterThanEqual(tf_CKey const &_Key) const;
+		DMibReturnsReachable() inline_small CNode *f_FindSmallestGreaterThanEqual(tf_CKey const &_Key) const;
 		template <typename tf_CKey, typename tf_FCompare>
 		inline_large CNode *f_FindSmallestGreaterThanEqual(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const;
 
 		template <typename tf_CKey>
-		inline_small CNode *f_FindSmallestGreaterThanEqualAndPrev(tf_CKey const &_Key, CNode * &_pPrev) const;
+		DMibReturnsReachable() inline_small CNode *f_FindSmallestGreaterThanEqualAndPrev(tf_CKey const &_Key, CNode * &_pPrev) const;
 		template <typename tf_CKey, typename tf_FCompare>
 		inline_large CNode *f_FindSmallestGreaterThanEqualAndPrev(tf_CKey const &_Key, CNode * &_pPrev, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const;
 
 		template <typename tf_CKey>
-		inline_small CNode *f_FindLargestLessThanEqual(tf_CKey const &_Key) const;
+		DMibReturnsReachable() inline_small CNode *f_FindLargestLessThanEqual(tf_CKey const &_Key) const;
 		template <typename tf_CKey, typename tf_FCompare>
 		inline_large CNode *f_FindLargestLessThanEqual(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const;
 
@@ -360,7 +366,7 @@ namespace NMib::NIntrusive
 		CIterator f_GetIterator();
 		CIteratorConst f_GetIterator() const;
 
-		DMibOwnedPart CLinkPointer m_pRoot;
+		CLinkPointer m_pRoot;
 
 	protected:
 		struct CTemporaryStack
