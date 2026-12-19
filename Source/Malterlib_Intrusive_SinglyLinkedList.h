@@ -232,7 +232,7 @@ namespace NMib::NIntrusive
 	};
 
 	template <typename t_CData, typename t_CTranslator, typename t_CListData, bool t_bAutoDelete, typename t_CAllocator>
-	struct TCSLinkList : public TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator>
+	struct DMibIntrusiveCollection TCSLinkList : public TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator>
 	{
 		TCSLinkList();
 		~TCSLinkList();
