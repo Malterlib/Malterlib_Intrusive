@@ -80,7 +80,7 @@ namespace NMib::NIntrusive::NPrivate
 		inline_small CAVLLinkAlignedData *f_GetNextP(aint _iIndex) const;
 		inline_small umint f_GetSkew() const;
 		inline_small bool f_IsBalanced() const;
-		static constexpr inline_small CAVLLinkAlignedData *fs_GetPtr(CAVLLinkAlignedData const *_pSrc);
+		DMibUnverified static constexpr inline_small CAVLLinkAlignedData *fs_GetPtr(DMibReturnsPart() CAVLLinkAlignedData const *_pSrc);
 		inline_small void f_SetRight(CAVLLinkAlignedData *_pRight);
 		inline_small void f_SetLeft(CAVLLinkAlignedData *_pLeft);
 		inline_small void f_SetNext(int _iIndex, CAVLLinkAlignedData *_pPtr);

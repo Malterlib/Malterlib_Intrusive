@@ -129,36 +129,36 @@ namespace NMib::NIntrusive
 			void f_InitForSearch(TCAVLTreeAggregate const *_pTree);
 
 			template <typename tf_CKey, typename tf_FCompare>
-			bool f_FindEqualForward(tf_CKey const &_Key, tf_FCompare &&_fCompare);
+			bool f_FindEqualForward(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 			template <typename tf_CKey>
 			bool f_FindEqualForward(tf_CKey const &_Key);
 
 			template <typename tf_CKey, typename tf_FCompare>
-			bool f_FindSmallestGreaterThanEqualForward(tf_CKey const &_Key, tf_FCompare &&_fCompare);
+			bool f_FindSmallestGreaterThanEqualForward(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 			template <typename tf_CKey>
 			bool f_FindSmallestGreaterThanEqualForward(tf_CKey const &_Key);
 
 			template <typename tf_CKey, typename tf_FCompare>
-			bool f_FindLargestLessThanEqualForward(tf_CKey const &_Key, tf_FCompare &&_fCompare);
+			bool f_FindLargestLessThanEqualForward(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 			template <typename tf_CKey>
 			bool f_FindLargestLessThanEqualForward(tf_CKey const &_Key);
 
 			template <typename tf_FCompare>
-			void f_Delete(TCAVLTreeAggregate &_Tree, tf_FCompare &&_fCompare);
+			void f_Delete(TCAVLTreeAggregate &_Tree, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 			void f_Delete(TCAVLTreeAggregate &_Tree);
 
 			template <typename tf_FCompare, typename tf_CAllocator>
-			void f_DeleteAllocator(TCAVLTreeAggregate &_Tree, tf_FCompare &&_fCompare, tf_CAllocator &_Allocator);
+			void f_DeleteAllocator(TCAVLTreeAggregate &_Tree, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CAllocator &_Allocator);
 			template <typename tf_CAllocator>
 			void f_DeleteAllocator(TCAVLTreeAggregate &_Tree, tf_CAllocator &_Allocator);
 
 			template <typename tf_FCompare, typename tf_CAllocator>
-			void f_DeleteAllocatorDefiniteType(TCAVLTreeAggregate &_Tree, tf_FCompare &&_fCompare, tf_CAllocator &_Allocator);
+			void f_DeleteAllocatorDefiniteType(TCAVLTreeAggregate &_Tree, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CAllocator &_Allocator);
 			template <typename tf_CAllocator>
 			void f_DeleteAllocatorDefiniteType(TCAVLTreeAggregate &_Tree, tf_CAllocator &_Allocator);
 
 			template <typename tf_FCompare>
-			void f_Remove(TCAVLTreeAggregate &_Tree, tf_FCompare &&_fCompare);
+			void f_Remove(TCAVLTreeAggregate &_Tree, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 			void f_Remove(TCAVLTreeAggregate &_Tree);
 
 			// Extract current node without rebalancing, advance to next, and patch the stack
@@ -232,7 +232,7 @@ namespace NMib::NIntrusive
 		|___________________________________________________________________________________________________|
 		\***************************************************************************************************/
 
-		static inline_small CNode *fs_MemberFromLink(CLink *_pLink);
+		static inline_small CNode *fs_MemberFromLink(DMibReturnsPart() CLink *_pLink);
 		constexpr inline_small bool f_IsEmpty() const;
 		inline_small bool f_HasOneElement() const;
 		inline_small CNode *f_GetRoot() const;
@@ -250,16 +250,16 @@ namespace NMib::NIntrusive
 		\***************************************************************************************************/
 
 		template <typename tf_FCompare>
-		inline_small bool f_InsertRecursive(CNode *_pToInsert, tf_FCompare &&_fCompare);
+		inline_small bool f_InsertRecursive(CNode *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		inline_small bool f_InsertRecursive(CNode &_ToInsert, tf_FCompare &&_fCompare);
+		inline_small bool f_InsertRecursive(CNode &_ToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		inline_small bool f_InsertRecursive(CNode &_ToInsert);
 		inline_small bool f_InsertRecursive(CNode *_pToInsert);
 
 		template <typename tf_FCompare>
-		inline_small void f_RemoveRecursive(CNode *_pToRemove, tf_FCompare &&_fCompare);
+		inline_small void f_RemoveRecursive(CNode *_pToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		inline_small void f_RemoveRecursive(CNode &_ToRemove, tf_FCompare &&_fCompare);
+		inline_small void f_RemoveRecursive(CNode &_ToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		inline_small void f_RemoveRecursive(CNode &_ToRemove);
 		inline_small void f_RemoveRecursive(CNode *_pToRemove);
 
@@ -270,31 +270,31 @@ namespace NMib::NIntrusive
 		\***************************************************************************************************/
 
 		template <typename tf_FCompare>
-		inline_small bool f_Insert(CNode *_pToInsert, tf_FCompare &&_fCompare);
+		inline_small bool f_Insert(CNode *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		inline_small bool f_Insert(CNode &_ToInsert, tf_FCompare &&_fCompare);
+		inline_small bool f_Insert(CNode &_ToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		inline_small bool f_Insert(CNode &_ToInsert);
 		inline_small bool f_Insert(CNode *_pToInsert);
 
 		template <typename tf_CKey, typename tf_FOnInsert, typename tf_FCompare>
-		inline_small CNode *f_FindEqualOrInsert(tf_CKey const &_Key, tf_FOnInsert &&_fOnInsert, tf_FCompare &&_fCompare);
+		inline_small CNode *f_FindEqualOrInsert(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_CKey, typename tf_FOnInsert>
-		inline_small CNode *f_FindEqualOrInsert(tf_CKey const &_Key, tf_FOnInsert &&_fOnInsert);
+		inline_small CNode *f_FindEqualOrInsert(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert);
 
 		template <typename tf_CToMap, typename tf_FCompare>
-		inline_small CNode *f_FindEqualOrNew(tf_CToMap &_ToMap, tf_FCompare &&_fCompare);
+		inline_small CNode *f_FindEqualOrNew(tf_CToMap &_ToMap, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_CToMap>
 		inline_small CNode *f_FindEqualOrNew(tf_CToMap &_ToMap);
 
 		template <typename tf_FCompare>
-		inline_small void f_Remove(CNode *_pToRemove, tf_FCompare &&_fCompare);
+		inline_small void f_Remove(CNode *_pToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		inline_small void f_Remove(CNode &_ToRemove, tf_FCompare &&_fCompare);
+		inline_small void f_Remove(CNode &_ToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		inline_small void f_Remove(CNode &_ToRemove);
 		inline_small void f_Remove(CNode *_pToRemove);
 
 		template <typename tf_CKey, typename tf_FCompare>
-		inline_small CNode *f_FindEqualAndRemove(tf_CKey const &_Key, tf_FCompare &&_fCompare);
+		inline_small CNode *f_FindEqualAndRemove(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_CKey>
 		inline_small CNode *f_FindEqualAndRemove(tf_CKey const &_Key);
 
@@ -305,18 +305,18 @@ namespace NMib::NIntrusive
 		\***************************************************************************************************/
 
 		template <typename tf_FCompare>
-		inline_small bool f_InsertLowStack(CNode *_pToInsert, tf_FCompare &&_fCompare);
+		inline_small bool f_InsertLowStack(CNode *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		inline_small bool f_InsertLowStack(CNode &_ToInsert);
 		template <typename tf_FCompare>
-		inline_small bool f_InsertLowStack(CNode &_ToInsert, tf_FCompare &&_fCompare);
+		inline_small bool f_InsertLowStack(CNode &_ToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		inline_small bool f_InsertLowStack(CNode *_pToInsert);
 
 		inline_small void f_RemoveLowStack(CNode &_ToRemove);
 		template <typename tf_FCompare>
-		inline_small void f_RemoveLowStack(CNode &_ToRemove, tf_FCompare &&_fCompare);
+		inline_small void f_RemoveLowStack(CNode &_ToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		inline_small void f_RemoveLowStack(CNode *_pToRemove);
 		template <typename tf_FCompare>
-		inline_small void f_RemoveLowStack(CNode *_pToRemove, tf_FCompare &&_fCompare);
+		inline_small void f_RemoveLowStack(CNode *_pToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		/***************************************************************************************************\
 		|¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯|
@@ -328,24 +328,24 @@ namespace NMib::NIntrusive
 		CNode *f_FindLargest() const;
 
 		template <typename tf_CKey, typename tf_FCompare>
-		inline_medium CNode *f_FindEqual(tf_CKey const &_Key, tf_FCompare &&_fCompare) const;
+		inline_medium CNode *f_FindEqual(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const;
 		template <typename tf_CKey>
 		inline_small CNode *f_FindEqual(tf_CKey const &_Key) const;
 
 		template <typename tf_CKey>
 		inline_small CNode *f_FindSmallestGreaterThanEqual(tf_CKey const &_Key) const;
 		template <typename tf_CKey, typename tf_FCompare>
-		inline_large CNode *f_FindSmallestGreaterThanEqual(tf_CKey const &_Key, tf_FCompare &&_fCompare) const;
+		inline_large CNode *f_FindSmallestGreaterThanEqual(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const;
 
 		template <typename tf_CKey>
 		inline_small CNode *f_FindSmallestGreaterThanEqualAndPrev(tf_CKey const &_Key, CNode * &_pPrev) const;
 		template <typename tf_CKey, typename tf_FCompare>
-		inline_large CNode *f_FindSmallestGreaterThanEqualAndPrev(tf_CKey const &_Key, CNode * &_pPrev, tf_FCompare &&_fCompare) const;
+		inline_large CNode *f_FindSmallestGreaterThanEqualAndPrev(tf_CKey const &_Key, CNode * &_pPrev, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const;
 
 		template <typename tf_CKey>
 		inline_small CNode *f_FindLargestLessThanEqual(tf_CKey const &_Key) const;
 		template <typename tf_CKey, typename tf_FCompare>
-		inline_large CNode *f_FindLargestLessThanEqual(tf_CKey const &_Key, tf_FCompare &&_fCompare) const;
+		inline_large CNode *f_FindLargestLessThanEqual(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare) const;
 
 		/***************************************************************************************************\
 		|¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯|
@@ -355,12 +355,12 @@ namespace NMib::NIntrusive
 
 		bool f_CheckTree(bool _bBreak);
 		template <typename tf_FCompare>
-		bool f_CheckTree(bool _bBreak, tf_FCompare &&_fCompare);
+		bool f_CheckTree(bool _bBreak, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		CIterator f_GetIterator();
 		CIteratorConst f_GetIterator() const;
 
-		CLinkPointer m_pRoot;
+		DMibOwnedPart CLinkPointer m_pRoot;
 
 	protected:
 		struct CTemporaryStack
@@ -379,7 +379,7 @@ namespace NMib::NIntrusive
 		\***************************************************************************************************/
 
 		template <typename tf_FCompare>
-		bool fp_CheckTree(CLink *_pCurrent, bool _bBreak, tf_FCompare &&_fCompare, umint &_Depth);
+		bool fp_CheckTree(CLink *_pCurrent, bool _bBreak, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, umint &_Depth);
 
 		/***************************************************************************************************\
 		|¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯|
@@ -388,34 +388,34 @@ namespace NMib::NIntrusive
 		\***************************************************************************************************/
 
 		static inline_small return_not_aliased CLink *fsp_LinkFromMember(CNode *_pMember);
-		static inline_small return_not_aliased CNode *fsp_MemberFromLink(CLink *_pLink);
-		static inline_small return_not_aliased CLink *fsp_LinkFromMemberConst(CNode const *_pMember);
-		static inline_small return_not_aliased CNode *fsp_MemberFromLinkConst(CLink const *_pLink);
+		DMibUnverified static inline_small return_not_aliased CNode *fsp_MemberFromLink(DMibReturnsPart() CLink *_pLink);
+		static inline_small return_not_aliased CLink const *fsp_LinkFromMemberConst(CNode const *_pMember);
+		DMibUnverified static inline_small return_not_aliased CNode const *fsp_MemberFromLinkConst(DMibReturnsPart() CLink const *_pLink);
 		static inline_small void fsp_Remove(void *_pTree, CLink &_Link);
 
 		template <typename tf_FCompare, typename tf_CNode>
-		inline_small static auto fsp_GetKey(tf_FCompare &&_fCompare, tf_CNode &&_Node)
+		inline_small static auto fsp_GetKey(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CNode &&_Node)
 			-> NTraits::TCCallableReturnTypeFor<NTraits::TCRemoveReference<tf_FCompare>, void (NPrivate::TCImplicitConvert<tf_CNode &&> _Node)>
 			requires (NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (NPrivate::TCImplicitConvert<tf_CNode &&> _Node)>)
 		;
 
 		template <typename tf_FCompare, typename tf_CNode>
-		inline_small static auto fsp_GetKey(tf_FCompare &&_fCompare, tf_CNode &&_Node) -> NTraits::TCRemoveRValueReference<tf_CNode>
+		inline_small static auto fsp_GetKey(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CNode &&_Node) -> NTraits::TCRemoveRValueReference<tf_CNode>
 			requires (!NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (NPrivate::TCImplicitConvert<tf_CNode &&> _Node)>)
 		;
 
 		template <typename tf_FCompare, typename tf_CLeft, typename tf_CRight>
-		inline_small static auto fsp_DoCompare(tf_FCompare &&_fCompare, tf_CLeft &&_Left, tf_CRight &&_Right)
+		inline_small static auto fsp_DoCompare(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CLeft &&_Left, tf_CRight &&_Right)
 			requires (NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (tf_CLeft &&_Left, tf_CRight &&_Right)>)
 		;
 
 		template <typename tf_FCompare, typename tf_CLeft, typename tf_CRight>
-		inline_small static auto fsp_DoCompare(tf_FCompare &&_fCompare, tf_CLeft &&_Left, tf_CRight &&_Right)
+		inline_small static auto fsp_DoCompare(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CLeft &&_Left, tf_CRight &&_Right)
 			requires (!NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (tf_CLeft &&_Left, tf_CRight &&_Right)>)
 		;
 
 		template <typename tf_FCompare, typename tf_CLeft, typename tf_CRight>
-		inline_small static auto fsp_Compare(tf_FCompare &&_fCompare, tf_CLeft &&_Left, tf_CRight &&_Right);
+		inline_small static auto fsp_Compare(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CLeft &&_Left, tf_CRight &&_Right);
 
 		//static void fp_RemoveAll(CLink *_pObject);
 		template <typename tf_FOnRemove>
@@ -462,9 +462,9 @@ namespace NMib::NIntrusive
 		static bool fsp_BalanceLowest(CLink * &_pLowestObject, CLinkPointer &_pObject);
 		static bool fsp_BalanceHighest(CLink * &_pHighestObject, CLinkPointer &_pObject);
 		template <typename tf_FCompare>
-		static bool fsp_RemoveRecursive(CLinkPointer &_pObject, CLink *_pObjectToRemove, tf_FCompare &&_fCompare);
+		static bool fsp_RemoveRecursive(CLinkPointer &_pObject, CLink *_pObjectToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		static bool fsp_InsertRecursive(CLinkPointer &_pObject, CLink *_pObjectToInsert, tf_FCompare &&_fCompare, bool &_bRet);
+		static bool fsp_InsertRecursive(CLinkPointer &_pObject, CLink *_pObjectToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, bool &_bRet);
 
 		/***************************************************************************************************\
 		|¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯|
@@ -475,7 +475,7 @@ namespace NMib::NIntrusive
 		static inline_medium bool fsp_BalanceLowest(CLink * &_pLowestObject, CLinkPointer &_pObject, CLinkPointer **_pStack);
 		static inline_medium bool fsp_BalanceHighest(CLink * &_pHighestObject, CLinkPointer &_pObject, CLinkPointer **_pStack);
 		template <typename tf_FCompare>
-		static void fsp_Remove(CLinkPointer &_pObject, CLink *_pObjectToRemove, tf_FCompare &&_fCompare);
+		static void fsp_Remove(CLinkPointer &_pObject, CLink *_pObjectToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		static void fsp_Removed(CLinkPointer *_pObject, CLink *_pObj, CTemporaryStack &_Stack);
 
 		// No-rebalance removal helpers - used during destructive iteration
@@ -489,12 +489,14 @@ namespace NMib::NIntrusive
 		template <int tf_Direction>
 		static void fsp_RemoveRotate2(CLinkPointer *_pObject);
 		template <typename tf_FCompare>
-		static bool fsp_Insert(CLinkPointer &_pObject, CLink *_pObjectToInsert, tf_FCompare &&_fCompare);
+		static bool fsp_Insert(CLinkPointer &_pObject, CLink *_pObjectToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_CKey, typename tf_FOnInsert, typename tf_FCompare>
-		CNode *fp_FindEqualOrInsert(CLinkPointer &_pObject, tf_CKey const &_Key, tf_FOnInsert &&_fOnInsert, tf_FCompare &&_fCompare);
+		auto fp_FindEqualOrInsert(CLinkPointer &_pObject, tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
+			-> CNode *
+		;
 
 		template <typename tf_CKey, typename tf_FCompare>
-		static CNode *fsp_FindEqualAndRemove(CLinkPointer &_pObject, tf_CKey const &_Key, tf_FCompare &&_fCompare);
+		static CNode *fsp_FindEqualAndRemove(CLinkPointer &_pObject, tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		/***************************************************************************************************\
 		|¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯|
@@ -503,22 +505,30 @@ namespace NMib::NIntrusive
 		\***************************************************************************************************/
 
 		template <typename tf_FCompare>
-		static inline_medium CLinkPointer *fsp_RemoveRebalance(CLinkPointer *_pTop, CLinkPointer *_pTarget, CLink *_pObjectToRemove, tf_FCompare &&_fCompare);
+		static inline_medium CLinkPointer *fsp_RemoveRebalance(CLinkPointer *_pTop, CLinkPointer *_pTarget, CLink *_pObjectToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		static void fsp_RemoveLowStack(CLinkPointer &_pObject, CLink *_pObjectToRemove, tf_FCompare &&_fCompare);
+		static void fsp_RemoveLowStack(CLinkPointer &_pObject, CLink *_pObjectToRemove, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		template <int tf_Direction>
 		static inline_small CLink *fsp_Rotate2(CLinkPointer *_pTop);
 		static void fsp_Rotate3Short(CLinkPointer *_pTop, int _Direction);
 		static CLink *fsp_Rotate3(CLinkPointer *_pTop, int _Direction, int _Third);
 		template <typename tf_FCompare>
-		static inline_small void fsp_RebalancePathLowStack(CLink *_pPath, CLink *_pObjectToInsert, tf_FCompare &&_fCompare);
+		static inline_small void fsp_RebalancePathLowStack(CLink *_pPath, CLink *_pObjectToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		static inline_small void fsp_RebalanceCase3LowStack(int _Direction, CLink *_pPath, CLinkPointer *_pTop, CLink *_pObjectToInsert, tf_FCompare &&_fCompare);
+		static inline_small void fsp_RebalanceCase3LowStack
+			(
+				int _Direction
+				, CLink *_pPath
+				, CLinkPointer *_pTop
+				, CLink *_pObjectToInsert
+				, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+			)
+		;
 		template <typename tf_FCompare>
-		static inline_small void fsp_RebalanceLowStack(CLinkPointer *_pTop, CLink *_pObjectToInsert, tf_FCompare &&_fCompare);
+		static inline_small void fsp_RebalanceLowStack(CLinkPointer *_pTop, CLink *_pObjectToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		static bool fsp_InsertLowStack(CLinkPointer &_pObject, CLink *_pObjectToInsert, tf_FCompare &&_fCompare);
+		static bool fsp_InsertLowStack(CLinkPointer &_pObject, CLink *_pObjectToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 	};
 
 	/*¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯*\

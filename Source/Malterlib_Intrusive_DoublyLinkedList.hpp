@@ -1328,7 +1328,13 @@ namespace NMib::NIntrusive
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare, typename tf_CData2>
-	t_CData const *TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_Find(tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor) const
+	auto TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_Find
+		(
+			DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+			, tf_CData2 const &_CheckFor
+		)
+		const
+		-> t_CData const *
 	{
 		CIteratorConst Iter(*this);
 		while (Iter)
@@ -1342,7 +1348,12 @@ namespace NMib::NIntrusive
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare, typename tf_CData2>
-	t_CData *TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_Find(tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor)
+	auto TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_Find
+		(
+			DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+			, tf_CData2 const &_CheckFor
+		)
+		-> t_CData *
 	{
 		CIterator Iter(*this);
 		while (Iter)
@@ -1446,14 +1457,22 @@ namespace NMib::NIntrusive
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSortedLast(t_CData &_ToInsert, tf_FCompare &&_fCompare)
+	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSortedLast
+		(
+			t_CData &_ToInsert
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		f_InsertSortedLast(&_ToInsert, _fCompare);
 	}
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSortedLast(t_CData *_pToInsert, tf_FCompare &&_fCompare)
+	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSortedLast
+		(
+			t_CData *_pToInsert
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		t_CLink *pToLink = fsp_LinkFromMember(_pToInsert);
 		pToLink->f_Unlink();
@@ -1481,28 +1500,44 @@ namespace NMib::NIntrusive
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSorted(t_CData &_ToInsert, tf_FCompare &&_fCompare)
+	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSorted
+		(
+			t_CData &_ToInsert
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		f_InsertSortedLast(_ToInsert, _fCompare);
 	}
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSorted(t_CData *_pToInsert, tf_FCompare &&_fCompare)
+	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSorted
+		(
+			t_CData *_pToInsert
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		f_InsertSortedLast(_pToInsert, _fCompare);
 	}
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSortedFirst(t_CData &_ToInsert, tf_FCompare &&_fCompare)
+	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSortedFirst
+		(
+			t_CData &_ToInsert
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		f_InsertSortedFirst(&_ToInsert, _fCompare);
 	}
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSortedFirst(t_CData *_pToInsert, tf_FCompare &&_fCompare)
+	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_InsertSortedFirst
+		(
+			t_CData *_pToInsert
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		t_CLink *pToLink = fsp_LinkFromMember(_pToInsert);
 		pToLink->f_Unlink();
@@ -1708,14 +1743,22 @@ namespace NMib::NIntrusive
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_UnsafeInsertSorted(t_CData &_ToInsert, tf_FCompare &&_fCompare)
+	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_UnsafeInsertSorted
+		(
+			t_CData &_ToInsert
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		f_UnsafeInsertSorted(&_ToInsert, _fCompare);
 	}
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_UnsafeInsertSorted(t_CData *_pToInsert, tf_FCompare &&_fCompare)
+	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_UnsafeInsertSorted
+		(
+			t_CData *_pToInsert
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		auto pLink = &m_Link;
 		auto *pCurrent = pLink->f_GetNextList();
@@ -1874,7 +1917,11 @@ namespace NMib::NIntrusive
 	\*_________________________________________________________________________*/
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_MergeSort(tf_FCompare &&_fCompare, aint _InsertionBits)
+	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_MergeSort
+		(
+			DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+			, aint _InsertionBits
+		)
 	{
 		// We use mergesort as a stable and predictably performing algorithm, needing no extra heapspace or stackspace
 		// O = n(log n)
@@ -2103,7 +2150,7 @@ namespace NMib::NIntrusive
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_Sort(tf_FCompare &&_fCompare)
+	void TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
 	{
 		f_MergeSort(_fCompare);
 	}

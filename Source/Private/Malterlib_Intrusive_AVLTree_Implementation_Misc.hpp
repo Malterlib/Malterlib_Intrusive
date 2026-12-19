@@ -20,7 +20,7 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	return_not_aliased inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_LinkFromMemberConst(CNode const *_pMember)
-		-> typename TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::CLink *
+		-> typename TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::CLink const *
 	{
 		return &((_pMember->*t_pLinkMember).m_Link);
 	}
@@ -42,16 +42,16 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	return_not_aliased inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_MemberFromLinkConst(CLink const *_pLink)
-		-> typename TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::CNode *
+		-> typename TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::CNode const *
 	{
 #if defined(DCompiler_MSVC)
 		CNode const *pNode = DMibRelaxConstexpr((CNode const *)(void *)(TCLimitsInt<smint>::mc_Max / 2 + 1));
 		smint Offset = DMibRelaxConstexpr((uint8 const *)&(pNode->*t_pLinkMember).m_Link - (uint8 const *)pNode);
-		return ((CNode *)(((uint8 *)_pLink) - Offset));
+		return ((CNode const *)(((uint8 const *)_pLink) - Offset));
 #else
 		static constexpr CNode const *c_pNode = DMibRelaxConstexpr((CNode const *)(void *)(TCLimitsInt<smint>::mc_Max / 2 + 1));
 		static constexpr smint c_Offset = DMibRelaxConstexpr((uint8 const *)&(c_pNode->*t_pLinkMember).m_Link - (uint8 const *)c_pNode);
-		return ((CNode *)(((uint8 *)_pLink) - c_Offset));
+		return ((CNode const *)(((uint8 const *)_pLink) - c_Offset));
 #endif
 	}
 

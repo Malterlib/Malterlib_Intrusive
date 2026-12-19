@@ -161,7 +161,7 @@ namespace NMib::NIntrusive
 		template <class tf_CSortClass>
 		void f_InsertSorted(t_CData &_ToInsert);
 		template <typename tf_FCompare>
-		void f_InsertSorted(t_CData *_pToInsert, tf_FCompare &&_fCompare);
+		void f_InsertSorted(t_CData *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		// InsertTail
 		inline_small void f_InsertLast(t_CData *_pToInsert);
@@ -203,7 +203,7 @@ namespace NMib::NIntrusive
 		void f_Reverse();
 
 		template <class tf_FCompare>
-		void f_MergeSort(tf_FCompare &&_fCompare, aint _InsertionBits = 3);
+		void f_MergeSort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, aint _InsertionBits = 3);
 
 		template <aint tf_BucketSize>
 		void f_BucketSortCallback(aint _NumPlaces, FBucketGetIndex *_fSortFunction, void *_pContext = nullptr);
@@ -212,7 +212,7 @@ namespace NMib::NIntrusive
 		void f_BucketSort(aint _NumPlaces, void *_pContext = nullptr);
 
 		template <typename tf_FCompare>
-		void f_Sort(tf_FCompare &&_fCompare);
+		void f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		CIterator f_GetIterator();
 		CIteratorConst f_GetIterator() const;

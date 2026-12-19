@@ -13,7 +13,14 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare>
-	bool TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fp_CheckTree(CLink *_pCurrent, bool _bBreak, tf_FCompare &&_fCompare, umint &_Depth)
+	auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fp_CheckTree
+		(
+			CLink *_pCurrent
+			, bool _bBreak
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+			, umint &_Depth
+		)
+		-> bool
 	{
 		CLink *pLeft = _pCurrent->f_GetLeftP();
 		CLink *pRight = _pCurrent->f_GetRightP();
@@ -75,7 +82,7 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare>
-	bool TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_CheckTree(bool _bBreak, tf_FCompare &&_fCompare)
+	bool TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_CheckTree(bool _bBreak, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
 	{
 		if (CLink::fs_GetPtr(m_pRoot))
 		{

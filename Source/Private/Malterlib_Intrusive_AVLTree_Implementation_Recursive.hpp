@@ -61,7 +61,7 @@ namespace NMib::NIntrusive
 		(
 			CLinkPointer &_pObject
 			, CLink *_pObjectToInsert
-			, tf_FCompare &&_fCompare
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
 			, bool &_bRet
 		)
 		-> bool
@@ -136,7 +136,13 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare>
-	bool TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_RemoveRecursive(CLinkPointer &_pObject, CLink *_pObjectToRemove, tf_FCompare &&_fCompare)
+	auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_RemoveRecursive
+		(
+			CLinkPointer &_pObject
+			, CLink *_pObjectToRemove
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
+		-> bool
 	{
 		CLink *pObj = CLink::fs_GetPtr(_pObject);
 
@@ -215,7 +221,12 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare>
-	inline_small bool TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_InsertRecursive(CNode *_pToInsert, tf_FCompare &&_fCompare)
+	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_InsertRecursive
+		(
+			CNode *_pToInsert
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
+		-> bool
 	{
 		CLink *pToInsert = fsp_LinkFromMember(_pToInsert);
 		if constexpr (CLinkContainer::mc_bNeedSetTree)
@@ -235,7 +246,12 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare>
-	inline_small bool TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_InsertRecursive(CNode &_ToInsert, tf_FCompare &&_fCompare)
+	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_InsertRecursive
+		(
+			CNode &_ToInsert
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
+		-> bool
 	{
 		return f_InsertRecursive(&_ToInsert, _fCompare);
 	}
@@ -248,7 +264,11 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare>
-	inline_small void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_RemoveRecursive(CNode *_pToRemove, tf_FCompare &&_fCompare)
+	inline_small void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_RemoveRecursive
+		(
+			CNode *_pToRemove
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		CLink *pToRemove = fsp_LinkFromMember(_pToRemove);
 
@@ -257,7 +277,11 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare>
-	inline_small void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_RemoveRecursive(CNode &_ToRemove, tf_FCompare &&_fCompare)
+	inline_small void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_RemoveRecursive
+		(
+			CNode &_ToRemove
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		f_RemoveRecursive(&_ToRemove, _fCompare);
 	}

@@ -427,7 +427,7 @@ namespace NMib::NIntrusive
 
 	template <typename t_CData, typename t_CTranslator, typename t_CListData, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator>::f_InsertSorted(t_CData *_pToInsert, tf_FCompare &&_fCompare)
+	void TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator>::f_InsertSorted(t_CData *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
 	{
 		CSLinkAggr *pCurrent = m_Data.f_GetFirst().f_GetNext();
 		if (pCurrent)
@@ -707,7 +707,7 @@ namespace NMib::NIntrusive
 	\*_________________________________________________________________________*/
 	template <typename t_CData, typename t_CTranslator, typename t_CListData, bool t_bAutoDelete, typename t_CAllocator>
 	template <class tf_FCompare>
-	void TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator>::f_MergeSort(tf_FCompare &&_fCompare, aint _InsertionBits)
+	void TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator>::f_MergeSort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, aint _InsertionBits)
 	{
 		// We use mergesort as a stable and predictably performing algorithm, needing no extra heapspace or stackspace
 		// O = n(log n)
@@ -1014,7 +1014,7 @@ namespace NMib::NIntrusive
 
 	template <typename t_CData, typename t_CTranslator, typename t_CListData, bool t_bAutoDelete, typename t_CAllocator>
 	template <typename tf_FCompare>
-	void TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator>::f_Sort(tf_FCompare &&_fCompare)
+	void TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator>::f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare)
 	{
 		f_MergeSort(_fCompare);
 	}

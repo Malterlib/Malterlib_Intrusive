@@ -273,7 +273,12 @@ namespace NMib::NIntrusive
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <aint t_RecursionDepth>
 	template <typename tf_CKey, typename tf_FCompare>
-	bool TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::TCIterator<t_RecursionDepth>::f_FindEqualForward(tf_CKey const &_Key, tf_FCompare &&_fCompare)
+	auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::TCIterator<t_RecursionDepth>::f_FindEqualForward
+		(
+			tf_CKey const &_Key
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
+		-> bool
 	{
 		aint iStack = mp_iStack;
 
@@ -316,7 +321,7 @@ namespace NMib::NIntrusive
 	auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::TCIterator<t_RecursionDepth>::f_FindSmallestGreaterThanEqualForward
 		(
 			tf_CKey const &_Key
-			, tf_FCompare &&_fCompare
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
 		)
 		-> bool
 	{
@@ -374,7 +379,7 @@ namespace NMib::NIntrusive
 	auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::TCIterator<t_RecursionDepth>::f_FindLargestLessThanEqualForward
 		(
 			tf_CKey const &_Key
-			, tf_FCompare &&_fCompare
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
 		)
 		-> bool
 	{
@@ -433,7 +438,11 @@ namespace NMib::NIntrusive
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <aint t_RecursionDepth>
 	template <typename tf_FCompare>
-	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::TCIterator<t_RecursionDepth>::f_Delete(TCAVLTreeAggregate &_Tree, tf_FCompare &&_fCompare)
+	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::TCIterator<t_RecursionDepth>::f_Delete
+		(
+			TCAVLTreeAggregate &_Tree
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		CNode *pToDelete = f_GetCurrent();
 		f_Next();
@@ -460,7 +469,7 @@ namespace NMib::NIntrusive
 	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::TCIterator<t_RecursionDepth>::f_DeleteAllocator
 		(
 			TCAVLTreeAggregate &_Tree
-			, tf_FCompare &&_fCompare
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
 			, tf_CAllocator &_Allocator
 		)
 	{
@@ -494,7 +503,7 @@ namespace NMib::NIntrusive
 	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::TCIterator<t_RecursionDepth>::f_DeleteAllocatorDefiniteType
 		(
 			TCAVLTreeAggregate &_Tree
-			, tf_FCompare &&_fCompare
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
 			, tf_CAllocator &_Allocator
 		)
 	{
@@ -525,7 +534,11 @@ namespace NMib::NIntrusive
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <aint t_RecursionDepth>
 	template <typename tf_FCompare>
-	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::TCIterator<t_RecursionDepth>::f_Remove(TCAVLTreeAggregate &_Tree, tf_FCompare &&_fCompare)
+	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::TCIterator<t_RecursionDepth>::f_Remove
+		(
+			TCAVLTreeAggregate &_Tree
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
 	{
 		CNode *pToDelete = f_GetCurrent();
 		f_Next();
@@ -632,7 +645,7 @@ namespace NMib::NIntrusive
 		-> typename TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::CNode *
 	{
 		if (mp_iStack >= 0)
-			return fsp_MemberFromLinkConst(mp_Stack[mp_iStack]);
+			return fsp_MemberFromLink(const_cast<CLink *>(mp_Stack[mp_iStack]));
 		else
 			return nullptr;
 	}

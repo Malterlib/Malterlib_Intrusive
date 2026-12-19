@@ -28,7 +28,7 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare, typename tf_CNode>
-	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_GetKey(tf_FCompare &&_fCompare, tf_CNode &&_Node)
+	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_GetKey(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CNode &&_Node)
 		-> NTraits::TCCallableReturnTypeFor<NTraits::TCRemoveReference<tf_FCompare>, void (NPrivate::TCImplicitConvert<tf_CNode &&> _Node)>
 		requires (NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (NPrivate::TCImplicitConvert<tf_CNode &&> _Node)>)
 	{
@@ -37,7 +37,7 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare, typename tf_CNode>
-	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_GetKey(tf_FCompare &&_fCompare, tf_CNode &&_Node)
+	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_GetKey(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CNode &&_Node)
 		-> NTraits::TCRemoveRValueReference<tf_CNode>
 		requires (!NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (NPrivate::TCImplicitConvert<tf_CNode &&> _Node)>)
 	{
@@ -46,7 +46,12 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare, typename tf_CLeft, typename tf_CRight>
-	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_DoCompare(tf_FCompare &&_fCompare, tf_CLeft &&_Left, tf_CRight &&_Right)
+	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_DoCompare
+		(
+			DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+			, tf_CLeft &&_Left
+			, tf_CRight &&_Right
+		)
 		requires (NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (tf_CLeft &&_Left, tf_CRight &&_Right)>)
 	{
 		return _fCompare(_Left, _Right);
@@ -54,7 +59,12 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare, typename tf_CLeft, typename tf_CRight>
-	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_DoCompare(tf_FCompare &&_fCompare, tf_CLeft &&_Left, tf_CRight &&_Right)
+	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_DoCompare
+		(
+			DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+			, tf_CLeft &&_Left
+			, tf_CRight &&_Right
+		)
 		requires (!NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (tf_CLeft &&_Left, tf_CRight &&_Right)>)
 	{
 		return _Left <=> _Right;
@@ -62,7 +72,12 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare, typename tf_CLeft, typename tf_CRight>
-	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_Compare(tf_FCompare &&_fCompare, tf_CLeft &&_Left, tf_CRight &&_Right)
+	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_Compare
+		(
+			DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+			, tf_CLeft &&_Left
+			, tf_CRight &&_Right
+		)
 	{
 		return fsp_DoCompare(fg_Forward<tf_FCompare>(_fCompare), fsp_GetKey(_fCompare, fg_Forward<tf_CLeft>(_Left)), fsp_GetKey(_fCompare, fg_Forward<tf_CRight>(_Right)));
 	}

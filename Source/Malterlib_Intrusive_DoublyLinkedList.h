@@ -43,8 +43,8 @@ namespace NMib::NIntrusive
 		inline_small void fp_Internal_SetNextList(void *_pNext);
 		inline_small void fp_Internal_SetNextInitListLink(void *_pNext);
 		inline_small bool fp_Internal_IsListLink() const;
-		inline_small void *fp_Internal_GetNextList() const;
-		inline_small void *fp_Internal_GetNextNotList() const;
+		DMibUnverified DMibReturnsReachable() inline_small void *fp_Internal_GetNextList() const;
+		DMibUnverified DMibReturnsReachable() inline_small void *fp_Internal_GetNextNotList() const;
 	};
 
 	struct CDLinkAggregateListNoPrevPtr final : public CDLinkAggregateListNoPrevPtrList
@@ -94,7 +94,7 @@ namespace NMib::NIntrusive
 	private:
 		inline_small void fp_Internal_SetPrev(void *_pPrev);
 		inline_small void fp_Internal_SetPrevInit(void *_pPrev);
-		inline_small void *fp_Internal_GetPrev() const;
+		DMibUnverified DMibReturnsReachable() inline_small void *fp_Internal_GetPrev() const;
 		inline_small void fp_Internal_SetNextNotList(void *_pNext);
 		inline_small void fp_Internal_SetNextInit(void *_pNext);
 		inline_small void fp_UnlinkFirstInternal();
@@ -152,8 +152,8 @@ namespace NMib::NIntrusive
 		inline_small void f_Destruct();
 		inline_small bool f_IsInList() const;
 
-		CDLinkAggregate *m_pNextPtr;
-		CDLinkAggregate *m_pPrevPtr;
+		DMibOwnedPart CDLinkAggregate *m_pNextPtr;
+		DMibOwnedPart CDLinkAggregate *m_pPrevPtr;
 
 	private:
 		using CThis = CDLinkAggregate;
@@ -402,9 +402,9 @@ namespace NMib::NIntrusive
 		template <typename tf_CData2>
 		t_CData *f_Find(tf_CData2 const &_CheckFor);
 		template <typename tf_FCompare, typename tf_CData2>
-		t_CData const *f_Find(tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor) const;
+		t_CData const *f_Find(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor) const;
 		template <typename tf_FCompare, typename tf_CData2>
-		t_CData *f_Find(tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor);
+		t_CData *f_Find(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor);
 		bool f_Contains(t_CData const *_pCheckFor) const;
 		bool f_Contains(t_CData *_pCheckFor) const;
 
@@ -422,17 +422,17 @@ namespace NMib::NIntrusive
 		inline_small void f_Insert(t_CData &_ToInsert);
 		void f_InsertSorted(TCDLinkListAggregate &_OtherList);
 		template <typename tf_FCompare>
-		void f_InsertSortedLast(t_CData &_ToInsert, tf_FCompare &&_fCompare);
+		void f_InsertSortedLast(t_CData &_ToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		void f_InsertSortedLast(t_CData *_pToInsert, tf_FCompare &&_fCompare);
+		void f_InsertSortedLast(t_CData *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		void f_InsertSorted(t_CData &_ToInsert, tf_FCompare &&_fCompare);
+		void f_InsertSorted(t_CData &_ToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		void f_InsertSorted(t_CData *_pToInsert, tf_FCompare &&_fCompare);
+		void f_InsertSorted(t_CData *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		void f_InsertSortedFirst(t_CData &_ToInsert, tf_FCompare &&_fCompare);
+		void f_InsertSortedFirst(t_CData &_ToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		void f_InsertSortedFirst(t_CData *_pToInsert, tf_FCompare &&_fCompare);
+		void f_InsertSortedFirst(t_CData *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		// f_InsertLast
 
@@ -470,9 +470,9 @@ namespace NMib::NIntrusive
 		inline_small void f_UnsafeInsert(t_CData *_pToInsert);
 		inline_small void f_UnsafeInsert(t_CData &_ToInsert);
 		template <typename tf_FCompare>
-		void f_UnsafeInsertSorted(t_CData &_ToInsert, tf_FCompare &&_fCompare);
+		void f_UnsafeInsertSorted(t_CData &_ToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_FCompare>
-		void f_UnsafeInsertSorted(t_CData *_pToInsert, tf_FCompare &&_fCompare);
+		void f_UnsafeInsertSorted(t_CData *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		// InsertTail
 		inline_small void f_UnsafeInsertLast(t_CData *_pToInsert);
@@ -501,11 +501,11 @@ namespace NMib::NIntrusive
 		inline_medium t_CData *f_UnsafePop();
 		void f_Reverse();
 		template <typename tf_FCompare>
-		void f_MergeSort(tf_FCompare &&_fCompare, aint _InsertionBits = 3);
+		void f_MergeSort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, aint _InsertionBits = 3);
 		template <typename tf_CSortClass>
 		void f_MergeSort();
 		template <typename tf_FCompare>
-		void f_Sort(tf_FCompare &&_fCompare);
+		void f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		template <aint tf_BucketSize>
 		void f_BucketSortCallback(aint _NumPlaces, FBucketGetIndex *_fSortFunction, void *_pContext = nullptr);

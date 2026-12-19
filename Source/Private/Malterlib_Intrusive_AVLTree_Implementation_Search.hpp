@@ -21,7 +21,12 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_CKey, typename tf_FCompare>
-	inline_medium auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_FindEqual(tf_CKey const &_Key, tf_FCompare &&_fCompare) const
+	inline_medium auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_FindEqual
+		(
+			tf_CKey const &_Key
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
+		const
 		-> typename TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::CNode *
 	{
 		CLink *pCurrentSearch = CLink::fs_GetPtr(m_pRoot);
@@ -63,7 +68,12 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_CKey, typename tf_FCompare>
-	inline_large auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_FindSmallestGreaterThanEqual(tf_CKey const &_Key, tf_FCompare &&_fCompare) const
+	inline_large auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_FindSmallestGreaterThanEqual
+		(
+			tf_CKey const &_Key
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
+		const
 		-> typename TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::CNode *
 	{
 		CLink *pBestFit = nullptr;
@@ -121,7 +131,7 @@ namespace NMib::NIntrusive
 		(
 			tf_CKey const &_Key
 			, CNode * &_pPrev
-			, tf_FCompare &&_fCompare
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
 		)
 		const
 		-> typename TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::CNode *
@@ -180,7 +190,12 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_CKey, typename tf_FCompare>
-	inline_large auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_FindLargestLessThanEqual(tf_CKey const &_Key, tf_FCompare &&_fCompare) const
+	inline_large auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_FindLargestLessThanEqual
+		(
+			tf_CKey const &_Key
+			, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+		)
+		const
 		-> typename TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::CNode *
 	{
 		CLink *pBestFit = nullptr;
