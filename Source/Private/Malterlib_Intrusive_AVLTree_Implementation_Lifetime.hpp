@@ -114,7 +114,7 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FDoDelete>
-	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_DeleteAll(tf_FDoDelete &&_fDoDelete)
+	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::f_DeleteAll(DMibRunsGivenFunctionInPlace tf_FDoDelete &&_fDoDelete)
 	{
 		fp_RemoveAll(_fDoDelete);
 	}
@@ -157,7 +157,7 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FOnRemove>
-	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fp_RemoveAllRecursive(CLink *_pNode, tf_FOnRemove &&_fOnRemove)
+	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fp_RemoveAllRecursive(CLink *_pNode, DMibRunsGivenFunctionInPlace tf_FOnRemove &&_fOnRemove)
 	{
 		auto *pLeft = _pNode->f_GetLeftP();
 		auto *pRight = _pNode->f_GetRightP();
@@ -345,7 +345,7 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FOnRemove>
-	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fp_RemoveAll(tf_FOnRemove &&_fOnRemove)
+	void TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fp_RemoveAll(DMibRunsGivenFunctionInPlace tf_FOnRemove &&_fOnRemove)
 	{
 		auto pRoot = CLink::fs_GetPtr(m_pRoot);
 		if (!pRoot)

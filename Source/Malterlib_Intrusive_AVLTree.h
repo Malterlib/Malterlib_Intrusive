@@ -197,7 +197,7 @@ namespace NMib::NIntrusive
 
 		void f_DeleteAll();
 		template <typename tf_FDoDelete>
-		void f_DeleteAll(tf_FDoDelete &&_fDoDelete);
+		void f_DeleteAll(DMibRunsGivenFunctionInPlace tf_FDoDelete &&_fDoDelete);
 		template <typename tf_CAllocator>
 		void f_DeleteAllAllocator();
 		template <typename tf_CAllocator>
@@ -425,10 +425,10 @@ namespace NMib::NIntrusive
 
 		//static void fp_RemoveAll(CLink *_pObject);
 		template <typename tf_FOnRemove>
-		void fp_RemoveAll(tf_FOnRemove &&_fOnRemove);
+		void fp_RemoveAll(DMibRunsGivenFunctionInPlace tf_FOnRemove &&_fOnRemove);
 
 		template <typename tf_FOnRemove>
-		void fp_RemoveAllRecursive(CLink *_pNode, tf_FOnRemove &&_fOnRemove);
+		void fp_RemoveAllRecursive(CLink *_pNode, DMibRunsGivenFunctionInPlace tf_FOnRemove &&_fOnRemove);
 
 		template <typename tf_FCreateNode>
 		CLink *fp_CopyTreeRecursive(CLink const *_pSourceNode, tf_FCreateNode &&_fCreateNode);
