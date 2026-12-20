@@ -6,7 +6,7 @@
 namespace NMib::NIntrusive::NPrivate
 {
 	template <typename t_CInner>
-	TCImplicitConvert<t_CInner>::TCImplicitConvert(t_CInner &_Inner)
+	TCImplicitConvert<t_CInner>::TCImplicitConvert(DMibKeepsArgument t_CInner &_Inner)
 		: m_Inner(_Inner)
 	{
 	}

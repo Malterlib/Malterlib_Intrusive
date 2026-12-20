@@ -23,7 +23,7 @@ namespace NMib
 		{
 			struct CCompare
 			{
-				inline_small int const &operator () (CMalterlibNode const &_Node) const;
+				inline_small int const &operator () (DMibReturnsPart() CMalterlibNode const &_Node) const;
 			};
 
 			CMalterlibNode();
@@ -35,7 +35,7 @@ namespace NMib
 			int m_Data;
 		};
 
-		int const &CMalterlibNode::CCompare::operator () (CMalterlibNode const &_Node) const
+		int const &CMalterlibNode::CCompare::operator () (DMibReturnsPart() CMalterlibNode const &_Node) const
 		{
 			return _Node.m_Data;
 		}

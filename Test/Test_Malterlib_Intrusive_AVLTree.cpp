@@ -47,7 +47,7 @@ namespace
 				~CCompare();
 
 				CCompare &operator = (CCompare &&_Other);
-				CData const &operator () (CTestClass const &_Node) const;
+				CData const &operator () (DMibReturnsPart() CTestClass const &_Node) const;
 				inline_small NMib::COrdering_Partial operator () (CData const &_Left, CData const &_Right) const;
 
 			private:
@@ -134,7 +134,7 @@ namespace
 		return *this;
 	}
 
-	auto CAVLTree_Tests::CTestClass::CCompare::operator () (CTestClass const &_Node) const -> CData const &
+	auto CAVLTree_Tests::CTestClass::CCompare::operator () (DMibReturnsPart() CTestClass const &_Node) const -> CData const &
 	{
 		return _Node.m_Data;
 	}

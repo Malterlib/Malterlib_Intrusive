@@ -27,7 +27,7 @@ namespace NMib::NIntrusive
 		template <typename t_CInner>
 		struct TCImplicitConvert
 		{
-			TCImplicitConvert(t_CInner &_Inner);
+			TCImplicitConvert(DMibKeepsArgument t_CInner &_Inner);
 
 			operator t_CInner & ();
 
