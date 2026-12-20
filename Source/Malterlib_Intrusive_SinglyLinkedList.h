@@ -97,7 +97,7 @@ namespace NMib::NIntrusive
 		struct CIterator
 		{
 			CIterator();
-			CIterator(TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
+			CIterator(DMibKeepsArgument TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
 			CIterator f_GetIterator() const;
 			CIterator &operator = (TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
 			DMibReturnsReachable() inline_small t_CData *f_GetCurrent();
@@ -114,7 +114,7 @@ namespace NMib::NIntrusive
 		struct CIteratorConst
 		{
 			CIteratorConst();
-			CIteratorConst(TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
+			CIteratorConst(DMibKeepsArgument TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
 			CIteratorConst f_GetIterator() const;
 			CIteratorConst &operator = (TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List);
 			DMibReturnsReachable() inline_small t_CData const *f_GetCurrent();

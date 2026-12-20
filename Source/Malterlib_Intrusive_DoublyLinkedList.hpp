@@ -2677,7 +2677,7 @@ namespace NMib::NIntrusive
 	}
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
-	TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::CIteratorConst::CIteratorConst(TCDLinkListAggregate const &_List)
+	TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::CIteratorConst::CIteratorConst(DMibKeepsArgument TCDLinkListAggregate const &_List)
 	{
 		auto *pLink = &_List.m_Link;
 		auto *pNext = pLink->f_GetNextList();
@@ -2706,7 +2706,8 @@ namespace NMib::NIntrusive
 	}
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
-	auto TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::CIteratorConst::operator = (TCDLinkListAggregate const &_List) -> CIteratorConst &
+	auto TCDLinkListAggregate<t_CData, t_CTranslator, t_CLink, t_CLinkInList, t_bAutoDelete, t_CAllocator>::CIteratorConst::operator = (DMibKeepsArgument TCDLinkListAggregate const &_List)
+		-> CIteratorConst &
 	{
 		auto *pLink = &_List.m_Link;
 		auto *pNext = pLink->f_GetNextList();

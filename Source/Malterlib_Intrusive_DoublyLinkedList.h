@@ -335,11 +335,11 @@ namespace NMib::NIntrusive
 		{
 			CIteratorConst();
 			CIteratorConst(CIteratorConst const &_Copy);
-			CIteratorConst(TCDLinkListAggregate const &_List);
+			CIteratorConst(DMibKeepsArgument TCDLinkListAggregate const &_List);
 			CIteratorConst(t_CData const *_pStart);
 			CIteratorConst(t_CData const &_Start);
 			CIteratorConst f_GetIterator() const;
-			CIteratorConst &operator = (TCDLinkListAggregate const &_List);
+			CIteratorConst &operator = (DMibKeepsArgument TCDLinkListAggregate const &_List);
 			CIteratorConst &operator = (CIteratorConst const &_Copy);
 			CIteratorConst &operator = (t_CData const &_Start);
 			CIteratorConst &operator = (t_CData const *_pStart);

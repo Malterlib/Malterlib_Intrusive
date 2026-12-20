@@ -1028,7 +1028,7 @@ namespace NMib::NIntrusive
 	template <typename t_CData, typename t_CTranslator, typename t_CListData, bool t_bAutoDelete, typename t_CAllocator>
 	TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator>::CIterator::CIterator
 		(
-			TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List
+			DMibKeepsArgument TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List
 		)
 	{
 		m_pCurrent = _List.m_Data.f_GetFirst().f_GetNext();
@@ -1094,7 +1094,7 @@ namespace NMib::NIntrusive
 	template <typename t_CData, typename t_CTranslator, typename t_CListData, bool t_bAutoDelete, typename t_CAllocator>
 	TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator>::CIteratorConst::CIteratorConst
 		(
-			TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List
+			DMibKeepsArgument TCSLinkListAggregate<t_CData, t_CTranslator, t_CListData, t_bAutoDelete, t_CAllocator> const &_List
 		)
 	{
 		m_pCurrent = _List.m_Data.f_GetFirst().f_GetNext();
