@@ -262,7 +262,7 @@ namespace NMib::NIntrusive
 	};
 
 	template <typename t_CData, typename t_CTranslator, typename t_CLink, typename t_CLinkInList, bool t_bAutoDelete, typename t_CAllocator>
-	struct TCDLinkListAggregate
+	struct DMibEntryContainer(t_CData) TCDLinkListAggregate
 	{
 		using CLink = t_CLink;
 		using CTranslator = t_CTranslator;

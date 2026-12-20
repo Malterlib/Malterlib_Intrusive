@@ -58,7 +58,7 @@ namespace NMib::NIntrusive
 		, typename t_CAllocator = NMib::NMemory::CDefaultAllocator
 		, typename t_COverrideNodeType = NTraits::TCMemberObjectPointerClass<decltype(t_pLinkMember)>
 	>
-	struct TCAVLTreeAggregate
+	struct DMibEntryContainer(t_COverrideNodeType) TCAVLTreeAggregate
 	{
 		using CCompare = t_CCompare;
 		using CAllocator = t_CAllocator;
