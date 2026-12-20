@@ -289,7 +289,7 @@ namespace NMib::NIntrusive
 			FBucketGetIndex *m_fSortFunction;
 		};
 
-		struct CIterator
+		struct DMibEntryIterator CIterator
 		{
 			using CData = t_CData;
 
@@ -331,7 +331,7 @@ namespace NMib::NIntrusive
 			t_CLink *m_pCurrent;
 		};
 
-		struct CIteratorConst
+		struct DMibEntryIterator CIteratorConst
 		{
 			CIteratorConst();
 			CIteratorConst(CIteratorConst const &_Copy);

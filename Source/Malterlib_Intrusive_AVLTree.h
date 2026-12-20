@@ -94,7 +94,7 @@ namespace NMib::NIntrusive
 		\************************************************************************************************/
 
 		template <aint t_RecursionDepth = mc_SafeTreeDepth>
-		struct TCIterator
+		struct DMibEntryIterator TCIterator
 		{
 			using CNode = typename TCAVLTreeAggregate::CNode;
 
