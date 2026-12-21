@@ -406,7 +406,7 @@ namespace NMib::NIntrusive
 		;
 
 		template <typename tf_FCompare, typename tf_CNode>
-		inline_small static auto fsp_GetKey(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CNode &&_Node) -> NTraits::TCRemoveRValueReference<tf_CNode>
+		inline_small static auto fsp_GetKey(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, DMibForwardsArgument tf_CNode &&_Node) -> NTraits::TCRemoveRValueReference<tf_CNode>
 			requires (!NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (NPrivate::TCImplicitConvert<tf_CNode &&> _Node)>)
 		;
 

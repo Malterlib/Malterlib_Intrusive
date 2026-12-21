@@ -37,7 +37,11 @@ namespace NMib::NIntrusive
 
 	template <auto t_pLinkMember, typename t_CCompare, typename t_CAllocator, typename t_COverrideNodeType>
 	template <typename tf_FCompare, typename tf_CNode>
-	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_GetKey(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CNode &&_Node)
+	inline_small auto TCAVLTreeAggregate<t_pLinkMember, t_CCompare, t_CAllocator, t_COverrideNodeType>::fsp_GetKey
+		(
+			DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare
+			, DMibForwardsArgument tf_CNode &&_Node
+		)
 		-> NTraits::TCRemoveRValueReference<tf_CNode>
 		requires (!NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (NPrivate::TCImplicitConvert<tf_CNode &&> _Node)>)
 	{
