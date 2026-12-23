@@ -405,9 +405,9 @@ namespace NMib::NIntrusive
 		template <typename tf_CData2>
 		DMibReturnsReachable() t_CData *f_Find(tf_CData2 const &_CheckFor);
 		template <typename tf_FCompare, typename tf_CData2>
-		t_CData const *f_Find(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor) const;
+		DMibReturnsReachable() t_CData const *f_Find(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor) const;
 		template <typename tf_FCompare, typename tf_CData2>
-		t_CData *f_Find(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor);
+		DMibReturnsReachable() t_CData *f_Find(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, tf_CData2 const &_CheckFor);
 		bool f_Contains(t_CData const *_pCheckFor) const;
 		bool f_Contains(t_CData *_pCheckFor) const;
 
