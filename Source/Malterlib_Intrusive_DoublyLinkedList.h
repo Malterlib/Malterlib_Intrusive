@@ -299,10 +299,10 @@ namespace NMib::NIntrusive
 			CIterator(t_CData *_pStart);
 			CIterator(t_CData &_Start);
 			CIterator f_GetIterator() const;
-			CIterator &operator = (TCDLinkListAggregate &_List);
+			CIterator &operator = (DMibKeepsArgument TCDLinkListAggregate &_List);
 			CIterator &operator = (CIterator const &_Copy);
 			CIterator &operator = (t_CData &_Start);
-			CIterator &operator = (t_CData *_pStart);
+			CIterator &operator = (DMibKeepsArgument t_CData *_pStart);
 			static inline_small t_CData *fs_GetNext(t_CData *_pCurrent);
 			static inline_small t_CData *fs_GetNextUnsafe(t_CData *_pCurrent);
 			static inline_small t_CData *fs_GetPrevUnsafe(t_CData *_pCurrent);
@@ -319,8 +319,8 @@ namespace NMib::NIntrusive
 #endif
 
 			inline_small void operator += (aint _nPlaces);
-			inline_small void operator ++ ();
-			inline_small void operator -- ();
+			DMibKeepsEntries inline_small void operator ++ ();
+			DMibKeepsEntries inline_small void operator -- ();
 			inline_small void operator -= (aint _nPlaces);
 			void f_Delete();
 			template <typename tf_CDeleter>
@@ -354,8 +354,8 @@ namespace NMib::NIntrusive
 			DMibReturnsReachable() inline_small t_CData const *operator [] (int _nPlaces) const;
 #endif
 			inline_small void operator += (aint _nPlaces);
-			inline_small void operator ++ ();
-			inline_small void operator -- ();
+			DMibKeepsEntries inline_small void operator ++ ();
+			DMibKeepsEntries inline_small void operator -- ();
 			inline_small void operator -= (aint _nPlaces);
 
 			t_CLink const *m_pCurrent;
@@ -371,8 +371,8 @@ namespace NMib::NIntrusive
 		inline_medium void f_UnsafeTransfer(TCDLinkListAggregate *_pFrom);
 		inline_small void f_Transfer(TCDLinkListAggregate &_From);
 		inline_small void f_UnsafeTransfer(TCDLinkListAggregate &_From);
-		DMibReturnsReachable() inline_small t_CData *f_GetFirst();
-		DMibReturnsReachable() inline_small t_CData *f_GetLast();
+		DMibGivesEntry DMibReturnsReachable() inline_small t_CData *f_GetFirst();
+		DMibGivesEntry DMibReturnsReachable() inline_small t_CData *f_GetLast();
 		DMibReturnsReachable() inline_small t_CData const *f_GetFirst() const;
 		DMibReturnsReachable() inline_small t_CData const *f_GetLast() const;
 		static inline_small t_CData *fs_GetNextUnsafe(t_CData *_pCurrent);
@@ -504,11 +504,11 @@ namespace NMib::NIntrusive
 		inline_medium t_CData *f_UnsafePop();
 		void f_Reverse();
 		template <typename tf_FCompare>
-		void f_MergeSort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, aint _InsertionBits = 3);
+		DMibKeepsEntries void f_MergeSort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, aint _InsertionBits = 3);
 		template <typename tf_CSortClass>
-		void f_MergeSort();
+		DMibKeepsEntries void f_MergeSort();
 		template <typename tf_FCompare>
-		void f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
+		DMibKeepsEntries void f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 
 		template <aint tf_BucketSize>
 		void f_BucketSortCallback(aint _NumPlaces, FBucketGetIndex *_fSortFunction, void *_pContext = nullptr);

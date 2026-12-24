@@ -113,11 +113,11 @@ namespace NMib::NIntrusive
 
 			inline_small CNode *f_GetCurrent() const;
 
-			inline_medium void f_Next();
-			inline_medium void f_Prev();
+			DMibKeepsEntries inline_medium void f_Next();
+			DMibKeepsEntries inline_medium void f_Prev();
 
-			inline_medium void f_NextBidirectional();
-			inline_medium void f_PrevBidirectional();
+			DMibKeepsEntries inline_medium void f_NextBidirectional();
+			DMibKeepsEntries inline_medium void f_PrevBidirectional();
 
 			inline_small void f_StartForward(TCAVLTreeAggregate const &_Tree);
 			inline_medium void f_StartForward(TCAVLTreeAggregate const *_pTree);
@@ -277,7 +277,7 @@ namespace NMib::NIntrusive
 		inline_small bool f_Insert(DMibUnlinksEntry CNode *_pToInsert);
 
 		template <typename tf_CKey, typename tf_FOnInsert, typename tf_FCompare>
-		DMibReturnsReachable() inline_small CNode *f_FindEqualOrInsert
+		DMibAddsEntry DMibReturnsReachable() inline_small CNode *f_FindEqualOrInsert
 			(
 				tf_CKey const &_Key
 				, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert
@@ -285,7 +285,7 @@ namespace NMib::NIntrusive
 			)
 		;
 		template <typename tf_CKey, typename tf_FOnInsert>
-		DMibReturnsReachable() inline_small CNode *f_FindEqualOrInsert(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert);
+		DMibAddsEntry DMibReturnsReachable() inline_small CNode *f_FindEqualOrInsert(tf_CKey const &_Key, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert);
 
 		template <typename tf_CToMap, typename tf_FCompare>
 		DMibReturnsReachable() inline_small CNode *f_FindEqualOrNew(tf_CToMap &_ToMap, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
@@ -497,7 +497,7 @@ namespace NMib::NIntrusive
 		template <typename tf_FCompare>
 		static bool fsp_Insert(CLinkPointer &_pObject, CLink *_pObjectToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
 		template <typename tf_CKey, typename tf_FOnInsert, typename tf_FCompare>
-		auto fp_FindEqualOrInsert
+		DMibAddsEntry auto fp_FindEqualOrInsert
 			(
 				DMibReturnsReachable() CLinkPointer &_pObject
 				, tf_CKey const &_Key
