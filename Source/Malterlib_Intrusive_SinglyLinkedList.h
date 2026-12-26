@@ -21,7 +21,7 @@ namespace NMib::NIntrusive
 
 		inline_small void f_Construct();
 		inline_small void f_Destruct();
-		inline_small void f_Link(CSLinkAggr *_pLinkAfter);
+		inline_small void f_Link(DMibLinkedBeside CSLinkAggr *_pLinkAfter);
 		inline_small void f_Unlink(CSLinkAggr *_pPrev);
 		inline_small void f_UnsafeLink(CSLinkAggr *_pLinkAfter);
 		inline_small void f_UnsafeUnlink(CSLinkAggr *_pPrev);
@@ -161,7 +161,7 @@ namespace NMib::NIntrusive
 		template <class tf_CSortClass>
 		void f_InsertSorted(DMibUnlinksEntry t_CData &_ToInsert);
 		template <typename tf_FCompare>
-		void f_InsertSorted(DMibUnlinksEntry t_CData *_pToInsert, DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
+		void f_InsertSorted(DMibUnlinksEntry t_CData *_pToInsert, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare);
 
 		// InsertTail
 		inline_small void f_InsertLast(DMibUnlinksEntry t_CData *_pToInsert);
@@ -172,10 +172,10 @@ namespace NMib::NIntrusive
 		inline_small void f_InsertFirst(DMibUnlinksEntry t_CData &_ToInsert);
 
 		// f_InsertAfter
-		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, t_CData *_pToInsertAfter);
-		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData &_ToInsert, t_CData *_pToInsertAfter);
-		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, t_CData &_ToInsertAfter);
-		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData &_ToInsert, t_CData &_ToInsertAfter);
+		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, DMibLinkedBeside t_CData *_pToInsertAfter);
+		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData &_ToInsert, DMibLinkedBeside t_CData *_pToInsertAfter);
+		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData *_pToInsert, DMibLinkedBeside t_CData &_ToInsertAfter);
+		inline_small void f_InsertAfter(DMibUnlinksEntry t_CData &_ToInsert, DMibLinkedBeside t_CData &_ToInsertAfter);
 
 		//===================================
 		// Unsafe Inserts
@@ -203,7 +203,7 @@ namespace NMib::NIntrusive
 		void f_Reverse();
 
 		template <class tf_FCompare>
-		void f_MergeSort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare, aint _InsertionBits = 3);
+		void f_MergeSort(DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare, aint _InsertionBits = 3);
 
 		template <aint tf_BucketSize>
 		void f_BucketSortCallback(aint _NumPlaces, FBucketGetIndex *_fSortFunction, void *_pContext = nullptr);
@@ -212,7 +212,7 @@ namespace NMib::NIntrusive
 		void f_BucketSort(aint _NumPlaces, void *_pContext = nullptr);
 
 		template <typename tf_FCompare>
-		void f_Sort(DMibRunsGivenFunctionInPlace tf_FCompare &&_fCompare);
+		void f_Sort(DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare);
 
 		CIterator f_GetIterator();
 		CIteratorConst f_GetIterator() const;
@@ -221,9 +221,9 @@ namespace NMib::NIntrusive
 		t_CListData m_Data;
 
 	private:
-		static inline_small CSLinkAggr *fsp_LinkFromMember(t_CData *_pMember);
+		static inline_small CSLinkAggr *fsp_LinkFromMember(DMibLinkedBeside t_CData *_pMember);
 		DMibUnverified static inline_small t_CData *fsp_MemberFromLink(DMibReturnsPart() CSLinkAggr *_pLink);
-		static inline_small CSLinkAggr const *fsp_LinkFromMember(t_CData const *_pMember);
+		static inline_small CSLinkAggr const *fsp_LinkFromMember(DMibLinkedBeside t_CData const *_pMember);
 		DMibUnverified static inline_small t_CData const *fsp_MemberFromLink(DMibReturnsPart() CSLinkAggr const *_pLink);
 		template <bool tf_bDoDelete>
 		TCEnableIf<tf_bDoDelete> fp_AutoDelete();
