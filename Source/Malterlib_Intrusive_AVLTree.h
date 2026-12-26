@@ -167,8 +167,8 @@ namespace NMib::NIntrusive
 			template <bool tf_bReverse>
 			CNode *f_ExtractCurrentNoRebalance(TCAVLTreeAggregate &_Tree);
 
-			inline_small operator CNode * () const;
-			inline_small CNode *operator -> () const;
+			DMibReturnsReachable() inline_small operator CNode * () const;
+			DMibReturnsReachable() inline_small CNode *operator -> () const;
 			inline_small void operator ++ ();
 			inline_small void operator -- ();
 
