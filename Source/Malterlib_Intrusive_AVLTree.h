@@ -517,7 +517,7 @@ namespace NMib::NIntrusive
 		template <typename tf_FCompare>
 		static bool fsp_Insert(CLinkPointer &_pObject, CLink *_pObjectToInsert, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare);
 		template <typename tf_CKey, typename tf_FOnInsert, typename tf_FCompare>
-		DMibAddsEntry auto fp_FindEqualOrInsert
+		DMibUnverified DMibAddsEntry auto fp_FindEqualOrInsert
 			(
 				DMibReturnsReachable() CLinkPointer &_pObject
 				, DMibOnlyCompared tf_CKey const &_Key
