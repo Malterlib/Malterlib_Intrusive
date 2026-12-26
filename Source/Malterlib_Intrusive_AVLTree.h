@@ -279,7 +279,7 @@ namespace NMib::NIntrusive
 		template <typename tf_CKey, typename tf_FOnInsert, typename tf_FCompare>
 		DMibAddsEntry DMibReturnsReachable() inline_small CNode *f_FindEqualOrInsert
 			(
-				tf_CKey const &_Key
+				DMibOnlyCompared tf_CKey const &_Key
 				, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert
 				, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare
 			)
@@ -500,7 +500,7 @@ namespace NMib::NIntrusive
 		DMibAddsEntry auto fp_FindEqualOrInsert
 			(
 				DMibReturnsReachable() CLinkPointer &_pObject
-				, tf_CKey const &_Key
+				, DMibOnlyCompared tf_CKey const &_Key
 				, DMibRunsGivenFunctionInPlace tf_FOnInsert &&_fOnInsert
 				, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare
 			)
@@ -508,7 +508,7 @@ namespace NMib::NIntrusive
 		;
 
 		template <typename tf_CKey, typename tf_FCompare>
-		static CNode *fsp_FindEqualAndRemove(DMibReturnsReachable() CLinkPointer &_pObject, tf_CKey const &_Key, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare);
+		static CNode *fsp_FindEqualAndRemove(DMibReturnsReachable() CLinkPointer &_pObject, DMibOnlyCompared tf_CKey const &_Key, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare);
 
 		/***************************************************************************************************\
 		|¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯|
