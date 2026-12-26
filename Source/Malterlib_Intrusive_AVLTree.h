@@ -341,17 +341,36 @@ namespace NMib::NIntrusive
 		template <typename tf_CKey>
 		DMibReturnsReachable() inline_small CNode *f_FindSmallestGreaterThanEqual(DMibOnlyCompared tf_CKey const &_Key) const;
 		template <typename tf_CKey, typename tf_FCompare>
-		DMibReturnsReachable() inline_large CNode *f_FindSmallestGreaterThanEqual(DMibOnlyCompared tf_CKey const &_Key, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare) const;
+		DMibReturnsReachable() inline_large CNode *f_FindSmallestGreaterThanEqual
+			(
+				DMibOnlyCompared tf_CKey const &_Key
+				, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare
+			)
+			const
+		;
 
 		template <typename tf_CKey>
 		DMibReturnsReachable() inline_small CNode *f_FindSmallestGreaterThanEqualAndPrev(DMibOnlyCompared tf_CKey const &_Key, CNode * &_pPrev) const;
 		template <typename tf_CKey, typename tf_FCompare>
-		DMibReturnsReachable() inline_large CNode *f_FindSmallestGreaterThanEqualAndPrev(DMibOnlyCompared tf_CKey const &_Key, CNode * &_pPrev, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare) const;
+		DMibReturnsReachable() inline_large CNode *f_FindSmallestGreaterThanEqualAndPrev
+			(
+				DMibOnlyCompared tf_CKey const &_Key
+				, CNode * &_pPrev
+				, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare
+			)
+			const
+		;
 
 		template <typename tf_CKey>
 		DMibReturnsReachable() inline_small CNode *f_FindLargestLessThanEqual(DMibOnlyCompared tf_CKey const &_Key) const;
 		template <typename tf_CKey, typename tf_FCompare>
-		DMibReturnsReachable() inline_large CNode *f_FindLargestLessThanEqual(DMibOnlyCompared tf_CKey const &_Key, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare) const;
+		DMibReturnsReachable() inline_large CNode *f_FindLargestLessThanEqual
+			(
+				DMibOnlyCompared tf_CKey const &_Key
+				, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare
+			)
+			const
+		;
 
 		/***************************************************************************************************\
 		|¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯|
@@ -406,7 +425,8 @@ namespace NMib::NIntrusive
 		;
 
 		template <typename tf_FCompare, typename tf_CNode>
-		inline_small static auto fsp_GetKey(DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare, DMibForwardsArgument tf_CNode &&_Node) -> NTraits::TCRemoveRValueReference<tf_CNode>
+		inline_small static auto fsp_GetKey(DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare, DMibForwardsArgument tf_CNode &&_Node)
+			-> NTraits::TCRemoveRValueReference<tf_CNode>
 			requires (!NTraits::cIsCallableWith<NTraits::TCRemoveReference<tf_FCompare>, void (NPrivate::TCImplicitConvert<tf_CNode &&> _Node)>)
 		;
 
@@ -508,7 +528,13 @@ namespace NMib::NIntrusive
 		;
 
 		template <typename tf_CKey, typename tf_FCompare>
-		static CNode *fsp_FindEqualAndRemove(DMibReturnsReachable() CLinkPointer &_pObject, DMibOnlyCompared tf_CKey const &_Key, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare);
+		static CNode *fsp_FindEqualAndRemove
+			(
+				DMibReturnsReachable() CLinkPointer &_pObject
+				, DMibOnlyCompared tf_CKey const &_Key
+				, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare
+			)
+		;
 
 		/***************************************************************************************************\
 		|¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯¯|
@@ -517,7 +543,15 @@ namespace NMib::NIntrusive
 		\***************************************************************************************************/
 
 		template <typename tf_FCompare>
-		static inline_medium CLinkPointer *fsp_RemoveRebalance(CLinkPointer *_pTop, CLinkPointer *_pTarget, CLink *_pObjectToRemove, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare);
+		static inline_medium auto fsp_RemoveRebalance
+			(
+				CLinkPointer *_pTop
+				, CLinkPointer *_pTarget
+				, CLink *_pObjectToRemove
+				, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare
+			)
+			-> CLinkPointer *
+		;
 		template <typename tf_FCompare>
 		static void fsp_RemoveLowStack(CLinkPointer &_pObject, CLink *_pObjectToRemove, DMibRunsGivenFunctionInPlace DMibGivenEntryComparer tf_FCompare &&_fCompare);
 
